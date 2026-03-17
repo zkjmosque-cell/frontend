@@ -72,7 +72,7 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
     const safeAmount = Number(summary?.monthlyAmount) || 0;
 
     const toggleMonth = (month) => {
-        if (isPaid(month)) return; // ✅ allow future
+        if (isPaid(month)) return; // block paid only
 
         setSelectedMonths(prev =>
             prev.includes(month)
@@ -206,7 +206,6 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
                     return (
                         <button
                             key={m}
-                            disabled={paid}
                             onClick={() => toggleMonth(monthNumber)}
                             className={`p-5 rounded-2xl text-center transition
                                 ${paid
