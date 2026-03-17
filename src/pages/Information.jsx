@@ -5,7 +5,7 @@ import {
     X, Maximize2, Layers
 } from "lucide-react";
 
-const BASE_URL = "http://localhost:5000";
+const BASE_URL = "https://mjm-backend-buvj.onrender.com";
 
 export default function Information() {
     const [posts, setPosts] = useState([]);
@@ -180,7 +180,7 @@ export default function Information() {
 }
 
 function AnnouncementCard({ post, onReadMore }) {
-    const BASE_URL = "http://localhost:5000";
+    const BASE_URL = "https://mjm-backend-buvj.onrender.com";
 
     const displayImg =
         (Array.isArray(post.images) && post.images[0]) || post.image;
