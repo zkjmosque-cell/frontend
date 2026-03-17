@@ -23,7 +23,7 @@ export default function Navbar() {
     ];
 
     return (
-        <header className="fixed top-0 inset-x-0 z-50 flex justify-center p-3 md:p-5 pointer-events-none">
+        <header className="fixed top-0 inset-x-0 z-50 flex justify-center p-3 md:p-5">
             <nav className={`
                 pointer-events-auto transition-all duration-500 ease-in-out
                 flex items-center justify-between
@@ -38,7 +38,8 @@ export default function Navbar() {
                 <Link to="/" className="flex items-center gap-3 group">
                     <div className="relative flex items-center justify-center">
                         {/* Soft Glow Effect behind logo */}
-                        <div className="absolute inset-0 bg-green-500 blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
+                        <div
+                            className="absolute inset-0 bg-green-500 blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500"/>
 
                         <img
                             src="/logo.png" // Replace with your image path
@@ -51,7 +52,8 @@ export default function Navbar() {
                         <span className="font-bold text-gray-900 text-sm md:text-base tracking-tighter leading-none">
                             Muhiyaddeen Jummah Masjid
                         </span>
-                        <span className="text-[9px] md:text-[10px] text-gray-400 font-medium uppercase tracking-[0.15em] mt-0.5">
+                        <span
+                            className="text-[9px] md:text-[10px] text-gray-400 font-medium uppercase tracking-[0.15em] mt-0.5">
                             Koledanda, Weligama.
                         </span>
                     </div>
@@ -71,7 +73,8 @@ export default function Navbar() {
                                 `}
                             >
                                 {isActive && (
-                                    <div className="absolute inset-0 bg-green-600 rounded-full shadow-lg shadow-green-200 z-0" />
+                                    <div
+                                        className="absolute inset-0 bg-green-600 rounded-full shadow-lg shadow-green-200 z-0"/>
                                 )}
                                 <span className="relative z-10">{item.name}</span>
                             </Link>
@@ -93,9 +96,11 @@ export default function Navbar() {
                         onClick={() => setIsOpen(!isOpen)}
                         className="md:hidden flex flex-col gap-1.5 p-2"
                     >
-                        <div className={`h-0.5 w-6 bg-gray-800 transition-all ${isOpen ? "rotate-45 translate-y-2" : ""}`} />
-                        <div className={`h-0.5 w-6 bg-gray-800 transition-all ${isOpen ? "opacity-0" : ""}`} />
-                        <div className={`h-0.5 w-6 bg-gray-800 transition-all ${isOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+                        <div
+                            className={`h-0.5 w-6 bg-gray-800 transition-all ${isOpen ? "rotate-45 translate-y-2" : ""}`}/>
+                        <div className={`h-0.5 w-6 bg-gray-800 transition-all ${isOpen ? "opacity-0" : ""}`}/>
+                        <div
+                            className={`h-0.5 w-6 bg-gray-800 transition-all ${isOpen ? "-rotate-45 -translate-y-2" : ""}`}/>
                     </button>
                 </div>
             </nav>
