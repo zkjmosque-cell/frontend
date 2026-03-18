@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-    Calendar, ChevronRight, ChevronLeft,
-    X, Maximize2, Layers
+    Calendar,
+    ChevronRight,
+    ChevronLeft,
+    X,
+    Maximize2,
+    Layers,
 } from "lucide-react";
 
 const BASE_URL = "https://mjm-backend-buvj.onrender.com";
@@ -15,9 +19,8 @@ export default function Information() {
 
     useEffect(() => {
         fetch(`${BASE_URL}/api/posts/public`)
-            .then(res => res.json())
-            .then(data => {
-                console.log("POSTS:", data);
+            .then((res) => res.json())
+            .then((data) => {
                 setPosts(data);
                 setLoading(false);
             })
@@ -36,27 +39,23 @@ export default function Information() {
 
     const currentPost = selectedIndex !== null ? posts[selectedIndex] : null;
 
-    // ✅ SAFE IMAGE HANDLER
     const getImages = (post) => {
         if (!post) return [];
-
         if (Array.isArray(post.images) && post.images.length > 0) {
             return post.images.filter(Boolean);
         }
-
         if (post.image) return [post.image];
-
         return [];
     };
 
     const postImages = getImages(currentPost);
 
     return (
-        <div className="min-h-screen bg-[#FCFDFD] pt-32 pb-20">
-            <div className="max-w-7xl mx-auto px-6">
+        <div className="min-h-screen bg-[#FCFDFD] pt-24 sm:pt-28 pb-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
-                <div className="text-center mb-16">
-                    <h1 className="text-5xl font-extrabold text-slate-900 italic">
+                <div className="text-center mb-10 sm:mb-16">
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 italic">
                         Masjid <span className="text-emerald-600">Announcements</span>
                     </h1>
                 </div>
@@ -64,7 +63,7 @@ export default function Information() {
                 {loading ? (
                     <p className="text-center text-gray-500">Loading...</p>
                 ) : (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
                         {posts.map((post, index) => (
                             <AnnouncementCard
                                 key={post._id}
@@ -79,40 +78,34 @@ export default function Information() {
                 )}
             </div>
 
-            {/* ================= MODAL ================= */}
+            {/* MODAL */}
             <AnimatePresence>
                 {currentPost && (
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95"
+                        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
                     >
-                        {/* CLOSE */}
                         <button
                             onClick={() => setSelectedIndex(null)}
-                            className="absolute top-6 right-6 z-[120] p-3 bg-white/10 text-white rounded-full"
+                            className="absolute top-4 right-4 z-[120] p-2 bg-white/10 text-white rounded-full"
                         >
-                            <X size={22} />
+                            <X size={20} />
                         </button>
 
-                        <div className="bg-white w-full max-w-6xl h-[85vh] rounded-3xl overflow-hidden flex">
+                        <div className="bg-white w-full max-w-6xl h-full sm:h-[85vh] rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col lg:flex-row">
 
-                            {/* LEFT - IMAGE */}
-                            <div className="w-3/5 bg-black flex items-center justify-center relative">
+                            {/* IMAGE */}
+                            <div className="w-full lg:w-3/5 bg-black flex items-center justify-center relative h-64 sm:h-80 lg:h-full">
 
                                 {postImages.length > 0 ? (
                                     <>
                                         <img
                                             src={`${BASE_URL}${postImages[currentImgIndex]}`}
                                             className="w-full h-full object-contain"
-                                            onError={(e) => {
-                                                console.log("Image failed:", e.target.src);
-                                                e.target.style.display = "none";
-                                            }}
                                         />
 
-                                        {/* IMAGE NAV */}
                                         {postImages.length > 1 && (
                                             <>
                                                 <button
@@ -121,9 +114,9 @@ export default function Information() {
                                                             (prev - 1 + postImages.length) % postImages.length
                                                         )
                                                     }
-                                                    className="absolute left-4 bg-black/50 text-white p-2 rounded-full"
+                                                    className="absolute left-2 sm:left-4 bg-black/50 text-white p-2 rounded-full"
                                                 >
-                                                    <ChevronLeft size={26} />
+                                                    <ChevronLeft size={22} />
                                                 </button>
 
                                                 <button
@@ -132,9 +125,9 @@ export default function Information() {
                                                             (prev + 1) % postImages.length
                                                         )
                                                     }
-                                                    className="absolute right-4 bg-black/50 text-white p-2 rounded-full"
+                                                    className="absolute right-2 sm:right-4 bg-black/50 text-white p-2 rounded-full"
                                                 >
-                                                    <ChevronRight size={26} />
+                                                    <ChevronRight size={22} />
                                                 </button>
                                             </>
                                         )}
@@ -144,24 +137,22 @@ export default function Information() {
                                 )}
                             </div>
 
-                            {/* RIGHT - TEXT */}
-                            <div className="w-2/5 p-10 overflow-y-auto">
-
-                                <h2 className="text-3xl font-bold mb-4">
+                            {/* TEXT */}
+                            <div className="w-full lg:w-2/5 p-5 sm:p-8 overflow-y-auto">
+                                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-3">
                                     {currentPost.title}
                                 </h2>
 
-                                <p className="text-gray-400 text-sm mb-6 flex items-center gap-2">
+                                <p className="text-gray-400 text-xs sm:text-sm mb-4 flex items-center gap-2">
                                     <Calendar size={14} />
                                     {new Date(currentPost.createdAt).toDateString()}
                                 </p>
 
-                                <p className="text-gray-700 whitespace-pre-line">
+                                <p className="text-gray-700 text-sm sm:text-base whitespace-pre-line">
                                     {currentPost.content}
                                 </p>
 
-                                {/* POST NAV */}
-                                <div className="flex gap-3 mt-10">
+                                <div className="flex gap-3 mt-6 sm:mt-10">
                                     <button onClick={prevPost} className="btn">
                                         <ChevronLeft />
                                     </button>
@@ -170,7 +161,6 @@ export default function Information() {
                                     </button>
                                 </div>
                             </div>
-
                         </div>
                     </motion.div>
                 )}
@@ -180,21 +170,17 @@ export default function Information() {
 }
 
 function AnnouncementCard({ post, onReadMore }) {
-    const BASE_URL = "https://mjm-backend-buvj.onrender.com";
-
     const displayImg =
         (Array.isArray(post.images) && post.images[0]) || post.image;
 
     return (
-        <div className="bg-white rounded-3xl overflow-hidden shadow hover:shadow-xl transition">
-
-            <div className="h-60 bg-gray-100 relative">
+        <div className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow hover:shadow-xl transition">
+            <div className="h-48 sm:h-56 lg:h-60 bg-gray-100 relative">
 
                 {displayImg ? (
                     <img
                         src={`${BASE_URL}${displayImg}`}
                         className="w-full h-full object-cover"
-                        onError={(e) => (e.target.style.display = "none")}
                     />
                 ) : (
                     <div className="flex items-center justify-center h-full text-gray-400">
@@ -203,7 +189,7 @@ function AnnouncementCard({ post, onReadMore }) {
                 )}
 
                 {post.images?.length > 1 && (
-                    <div className="absolute top-3 right-3 bg-black/60 text-white px-2 py-1 rounded text-xs flex gap-1">
+                    <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs flex gap-1">
                         <Layers size={12} /> {post.images.length}
                     </div>
                 )}
@@ -216,8 +202,10 @@ function AnnouncementCard({ post, onReadMore }) {
                 </button>
             </div>
 
-            <div className="p-6">
-                <h3 className="font-bold text-lg mb-3">{post.title}</h3>
+            <div className="p-4 sm:p-6">
+                <h3 className="font-bold text-base sm:text-lg mb-2 sm:mb-3 line-clamp-2">
+                    {post.title}
+                </h3>
 
                 <button
                     onClick={onReadMore}
