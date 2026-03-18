@@ -100,40 +100,38 @@ export default function Information() {
                             <div className="w-full lg:w-3/5 bg-black flex items-center justify-center relative h-64 sm:h-80 lg:h-full">
 
                                 {postImages.length > 0 ? (
-                                    <>
-                                        <img
-                                            src={`${BASE_URL}${postImages[currentImgIndex]}`}
-                                            className="w-full h-full object-contain"
-                                        />
-
-                                        {postImages.length > 1 && (
-                                            <>
-                                                <button
-                                                    onClick={() =>
-                                                        setCurrentImgIndex((prev) =>
-                                                            (prev - 1 + postImages.length) % postImages.length
-                                                        )
-                                                    }
-                                                    className="absolute left-2 sm:left-4 bg-black/50 text-white p-2 rounded-full"
-                                                >
-                                                    <ChevronLeft size={22} />
-                                                </button>
-
-                                                <button
-                                                    onClick={() =>
-                                                        setCurrentImgIndex((prev) =>
-                                                            (prev + 1) % postImages.length
-                                                        )
-                                                    }
-                                                    className="absolute right-2 sm:right-4 bg-black/50 text-white p-2 rounded-full"
-                                                >
-                                                    <ChevronRight size={22} />
-                                                </button>
-                                            </>
-                                        )}
-                                    </>
+                                    <img
+                                        src={`${BASE_URL}${postImages[currentImgIndex]}`}
+                                        className="w-full h-full object-contain"
+                                    />
                                 ) : (
                                     <p className="text-white opacity-50">No Image</p>
+                                )}
+
+                                {postImages.length > 1 && (
+                                    <>
+                                        <button
+                                            onClick={() =>
+                                                setCurrentImgIndex((prev) =>
+                                                    (prev - 1 + postImages.length) % postImages.length
+                                                )
+                                            }
+                                            className="absolute left-2 sm:left-4 bg-black/50 text-white p-2 rounded-full"
+                                        >
+                                            <ChevronLeft size={22} />
+                                        </button>
+
+                                        <button
+                                            onClick={() =>
+                                                setCurrentImgIndex((prev) =>
+                                                    (prev + 1) % postImages.length
+                                                )
+                                            }
+                                            className="absolute right-2 sm:right-4 bg-black/50 text-white p-2 rounded-full"
+                                        >
+                                            <ChevronRight size={22} />
+                                        </button>
+                                    </>
                                 )}
                             </div>
 
@@ -169,28 +167,57 @@ export default function Information() {
     );
 }
 
+/* ================= CARD ================= */
+
 function AnnouncementCard({ post, onReadMore }) {
-    const displayImg =
-        (Array.isArray(post.images) && post.images[0]) || post.image;
+    const images =
+        (Array.isArray(post.images) && post.images.length > 0
+            ? post.images
+            : post.image
+                ? [post.image]
+                : []);
+
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    useEffect(() => {
+        if (images.length <= 1) return;
+
+        const interval = setInterval(() => {
+            setCurrentIndex((prev) => (prev + 1) % images.length);
+        }, 3000);
+
+        return () => clearInterval(interval);
+    }, [images]);
 
     return (
         <div className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow hover:shadow-xl transition">
-            <div className="h-48 sm:h-56 lg:h-60 bg-gray-100 relative">
 
-                {displayImg ? (
-                    <img
-                        src={`${BASE_URL}${displayImg}`}
-                        className="w-full h-full object-cover"
-                    />
+            {/* IMAGE SLIDER */}
+            <div className="h-48 sm:h-56 lg:h-60 bg-gray-100 relative overflow-hidden">
+
+                {images.length > 0 ? (
+                    <AnimatePresence>
+                        <motion.img
+                            key={currentIndex}
+                            src={`${BASE_URL}${images[currentIndex]}`}
+                            className="absolute w-full h-full object-cover"
+
+                            initial={{ x: 100, opacity: 0 }}
+                            animate={{ x: 0, opacity: 1 }}
+                            exit={{ x: -100, opacity: 0 }}
+
+                            transition={{ duration: 0.5, ease: "easeInOut" }}
+                        />
+                    </AnimatePresence>
                 ) : (
                     <div className="flex items-center justify-center h-full text-gray-400">
                         No Image
                     </div>
                 )}
 
-                {post.images?.length > 1 && (
+                {images.length > 1 && (
                     <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs flex gap-1">
-                        <Layers size={12} /> {post.images.length}
+                        <Layers size={12} /> {images.length}
                     </div>
                 )}
 
@@ -202,6 +229,7 @@ function AnnouncementCard({ post, onReadMore }) {
                 </button>
             </div>
 
+            {/* TEXT */}
             <div className="p-4 sm:p-6">
                 <h3 className="font-bold text-base sm:text-lg mb-2 sm:mb-3 line-clamp-2 text-black">
                     {post.title}
