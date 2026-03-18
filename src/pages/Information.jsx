@@ -139,12 +139,12 @@ export default function Information() {
 
                             {/* TEXT */}
                             <div className="w-full lg:w-2/5 p-5 sm:p-8 overflow-y-auto">
-                                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-3">
+                                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-3 text-black">
                                     {currentPost.title}
                                 </h2>
 
                                 <p className="text-gray-400 text-xs sm:text-sm mb-4 flex items-center gap-2">
-                                    <Calendar size={14} />
+                                    <Calendar size={14}/>
                                     {new Date(currentPost.createdAt).toDateString()}
                                 </p>
 
@@ -154,10 +154,10 @@ export default function Information() {
 
                                 <div className="flex gap-3 mt-6 sm:mt-10">
                                     <button onClick={prevPost} className="btn">
-                                        <ChevronLeft />
+                                        <ChevronLeft/>
                                     </button>
                                     <button onClick={nextPost} className="btn">
-                                        <ChevronRight />
+                                        <ChevronRight/>
                                     </button>
                                 </div>
                             </div>
@@ -203,7 +203,7 @@ function AnnouncementCard({ post, onReadMore }) {
             </div>
 
             <div className="p-4 sm:p-6">
-                <h3 className="font-bold text-base sm:text-lg mb-2 sm:mb-3 line-clamp-2">
+                <h3 className="font-bold text-base sm:text-lg mb-2 sm:mb-3 line-clamp-2 text-black">
                     {post.title}
                 </h3>
 
@@ -211,7 +211,7 @@ function AnnouncementCard({ post, onReadMore }) {
                     onClick={onReadMore}
                     className="text-green-600 text-sm flex items-center gap-1"
                 >
-                    View More <ChevronRight size={14} />
+                    View More <ChevronRight size={14}/>
                 </button>
             </div>
         </div>
