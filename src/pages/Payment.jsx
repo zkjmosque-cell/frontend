@@ -111,7 +111,9 @@ export default function Payment() {
                                         <p className="text-emerald-400 text-[10px] font-black uppercase tracking-widest mb-1">Account
                                             Holder</p>
                                         <h2 className="text-2xl font-bold tracking-tight">
-                                            {summary?.headName || "Loading Member..."}
+                                            {summary
+                                                ? `${summary.headTitle ? summary.headTitle + " " : ""}${summary.headName}`
+                                                : "Loading Member..."}
                                         </h2>
                                     </div>
 

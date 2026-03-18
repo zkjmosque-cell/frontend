@@ -45,7 +45,7 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
             setPaidMonths([]);
             setSummary(null);
         }
-    }, [familyId, selectedYear, onSummaryLoaded]);
+    }, [familyId, selectedYear]);
 
     useEffect(() => {
         if (familyId) {
