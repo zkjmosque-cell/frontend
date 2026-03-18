@@ -123,11 +123,11 @@ export default function Navbar() {
                     ))}
                     <Link
                         to="/payment"
+                        onClick={() => setIsOpen(false)} // ✅ ADD THIS
                         className="w-full bg-green-600 text-white text-center py-5 rounded-2xl font-black text-lg shadow-xl shadow-green-200"
                     >
                         PAY ONLINE
                     </Link>
-
                     
                 </div>
             </div>
