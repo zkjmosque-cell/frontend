@@ -101,7 +101,7 @@ export default function Information() {
 
                                 {postImages.length > 0 ? (
                                     <img
-                                        src={`${BASE_URL}${postImages[currentImgIndex]}`}
+                                        src={postImages[currentImgIndex]}
                                         className="w-full h-full object-contain"
                                     />
                                 ) : (
@@ -199,7 +199,7 @@ function AnnouncementCard({ post, onReadMore }) {
                     <AnimatePresence>
                         <motion.img
                             key={currentIndex}
-                            src={`${BASE_URL}${images[currentIndex]}`}
+                            src={images[currentIndex]}   // ✅ FIXED
                             className="absolute w-full h-full object-cover"
 
                             initial={{ x: 100, opacity: 0 }}
