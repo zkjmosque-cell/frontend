@@ -128,7 +128,7 @@ export default function Navbar() {
                         PAY ONLINE
                     </Link>
 
-                    <Link to="/information">Information</Link>
+                    
                 </div>
             </div>
         </header>

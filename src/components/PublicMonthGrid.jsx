@@ -143,7 +143,8 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
 
             {/* SUMMARY */}
             {summary && (
-                <div className="bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 p-6 rounded-[2rem] shadow-sm">
+                <div
+                    className="bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 p-6 rounded-[2rem] shadow-sm">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
                             <h3 className="text-red-800 font-bold text-lg">Outstanding Balance</h3>
@@ -227,23 +228,30 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
             </div>
 
             {/* FOOTER */}
-            <div className="bg-slate-900 rounded-[2rem] p-6 text-white flex justify-between items-center">
-                <div>
-                    <p className="text-xs text-slate-400">
+            <div
+                className="bg-slate-900 rounded-[2rem] p-4 sm:p-6 text-white flex flex-col sm:flex-row justify-between items-center gap-4">
+
+                {/* LEFT (PRICE) */}
+                <div className="text-center sm:text-left">
+                    <p className="text-[10px] sm:text-xs text-slate-400">
                         {selectedMonths.length} Months
                     </p>
-                    <p className="text-2xl text-emerald-400">
-                        Rs. {total.toLocaleString()}
+
+                    <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-emerald-400 leading-tight">
+                        <span className="text-xs sm:text-sm mr-1">Rs.</span>
+                        {total.toLocaleString()}
                     </p>
                 </div>
 
+                {/* BUTTON */}
                 <button
                     onClick={handlePayment}
                     disabled={selectedMonths.length === 0 || paying}
-                    className="bg-emerald-500 px-8 py-3 rounded-xl font-bold disabled:bg-slate-600"
+                    className="w-full sm:w-auto bg-emerald-500 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-sm sm:text-base md:text-lg disabled:bg-slate-600 transition-all hover:scale-105 active:scale-95"
                 >
                     {paying ? "Processing..." : "Confirm & Pay"}
                 </button>
+
             </div>
         </div>
     );

@@ -19,24 +19,33 @@ export default function FamilyLookup({ onSelect }) {
             <h2 className="text-lg font-semibold mb-3 text-slate-800">
                 Enter Family ID
             </h2>
-            <div className="flex flex-col md:flex-row gap-3">
+
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault(); // prevent page reload
+                    handleSearch();
+                }}
+                className="flex flex-col md:flex-row gap-3"
+            >
                 <input
                     type="text"
-                    placeholder="e.g. 100"
-                    className="border p-2 rounded w-full"
+                    placeholder="123"
+                    className="border p-2 rounded w-full bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 uppercase"
                     value={familyId}
-                    onChange={(e) => setFamilyId(e.target.value)}
+                    onChange={(e) => setFamilyId(e.target.value.toUpperCase())}
                 />
 
                 <button
-                    onClick={handleSearch}
+                    type="submit"
                     className="bg-green-700 text-white px-4 py-2 rounded w-full md:w-auto"
                 >
                     Continue
                 </button>
-            </div>
-
-            {error && <p className="text-red-500 mt-2">{error}</p>}
-        </div>
-    );
+            </form>
+    {
+        error && <p className="text-red-500 mt-2">{error}</p>
+    }
+</div>
+)
+    ;
 }

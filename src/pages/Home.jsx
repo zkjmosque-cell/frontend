@@ -27,7 +27,7 @@ export default function Home() {
                 </div>
 
                 {/* Content Layer */}
-                <div className="relative z-10 px-6 max-w-5xl">
+                <div className="relative z-10 px-4 sm: px-4 sm:px-6 lg:px-8 lg:px-8 max-w-5xl">
                     <div
                         className="inline-flex items-center gap-3 px-5 py-2 mb-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-emerald-300">
 
@@ -36,7 +36,7 @@ export default function Home() {
     </span>
                     </div>
 
-                    <h1 className="text-5xl md:text-8xl font-extrabold text-white leading-[1.1] tracking-tight mb-6">
+                    <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-extrabold text-white leading-[1.1] tracking-tight mb-6">
                         Muhiyaddeen <br/>
                         <span className="text-emerald-400">Jummah Masjid</span>
                     </h1>
@@ -52,7 +52,7 @@ export default function Home() {
                         help maintain our sacred community services.
                     </p>
 
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 w-full sm:w-auto">
                         <Link
                             to="/payment"
                             className="group bg-emerald-600 hover:bg-emerald-500 text-white px-10 py-5 rounded-2xl font-bold transition-all shadow-2xl shadow-emerald-900/40 flex items-center gap-2"
@@ -71,8 +71,8 @@ export default function Home() {
             </section>
 
             {/* --- ABOUT SECTION --- */}
-            <section id="about" className="py-24 px-6 max-w-5xl mx-auto">
-                <div className="grid md:grid-cols-2 gap-16 items-center">
+            <section id="about" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
                     <div>
                         <span className="text-emerald-600 font-black uppercase tracking-widest text-xs mb-4 block">Our Mission</span>
                         <h2 className="text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
@@ -86,7 +86,7 @@ export default function Home() {
                         </p>
                     </div>
                     <div className="relative">
-                        <div className="aspect-square rounded-[3rem] bg-emerald-100 overflow-hidden shadow-2xl">
+                        <div className="aspect-[4/5] sm:aspect-square rounded-[3rem] bg-emerald-100 overflow-hidden shadow-2xl">
                             <img src={mosqueImg} className="w-full h-full object-cover" alt="Mosque Interior" />
                         </div>
                         {/* Decorative Badge */}
@@ -99,7 +99,7 @@ export default function Home() {
             </section>
 
             {/* --- FEATURES SECTION --- */}
-            <section className="py-24 bg-slate-50 border-y border-slate-100 px-6">
+            <section className="py-16 sm:py-20 lg:py-24 bg-slate-50 border-y border-slate-100 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4">Portal Benefits</h2>
@@ -108,7 +108,7 @@ export default function Home() {
                         </p>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                         <FeatureCard
                             icon={<HeartHandshake className="text-emerald-600" size={32} />}
                             title="Easy Contributions"
@@ -129,8 +129,8 @@ export default function Home() {
             </section>
 
             {/* --- CALL TO ACTION --- */}
-            <section className="py-24 px-6">
-                <div className="max-w-6xl mx-auto bg-emerald-950 rounded-[3.5rem] p-12 md:p-24 text-center relative overflow-hidden shadow-2xl">
+            <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+                <div className="max-w-6xl mx-auto bg-emerald-950 rounded-[3.5rem] p-8 sm:p-12 md:p-20 lg:p-24 text-center relative overflow-hidden shadow-2xl">
                     {/* Background Pattern Effect */}
                     <div className="absolute inset-0 opacity-5 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/islamic-art.png')]"></div>
 
