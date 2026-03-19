@@ -81,17 +81,17 @@ export default function Contact() {
                                 <InfoItem
                                     icon={<Phone size={18} />}
                                     label="Call Us"
-                                    value="+94 41 123 4567"
+                                    value="+94 77 588 6565"
                                 />
                                 <InfoItem
                                     icon={<Mail size={18} />}
                                     label="Email"
-                                    value="mjm.koledanda@gmail.com"
+                                    value="info@mjmk.lk"
                                 />
                                 <InfoItem
                                     icon={<Clock size={18} />}
                                     label="Office Hours"
-                                    value="Mon — Sat: 9:00 AM - 5:00 PM"
+                                    value="Open Daily: 9:00 AM – 5:00 PM"
                                 />
                             </div>
                         </div>
