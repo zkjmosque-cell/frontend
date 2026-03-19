@@ -17,12 +17,15 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
     const [selectedMonths, setSelectedMonths] = useState([]);
     const [summary, setSummary] = useState(null);
     const [paying, setPaying] = useState(false);
+    const [notFound, setNotFound] = useState(false);
 
     // ================================
     // FETCH DATA
     // ================================
     const fetchData = useCallback(async () => {
         try {
+            setNotFound(false);
+
             const res = await API.get(`/public/summary/${familyId}/${selectedYear}`);
 
             const data = res.data || {};
@@ -42,8 +45,12 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
 
         } catch (error) {
             console.error("Fetch error:", error);
-            setPaidMonths([]);
-            setSummary(null);
+
+            if (error.response?.status === 404) {
+                setNotFound(true);
+                setSummary(null);
+                setPaidMonths([]);
+            }
         }
     }, [familyId, selectedYear]);
 
@@ -140,6 +147,8 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
     // ================================
     return (
         <div className="space-y-8">
+
+
 
             {/* SUMMARY */}
             {summary && (
