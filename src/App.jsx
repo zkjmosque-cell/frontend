@@ -9,6 +9,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import Notice from "./pages/Notice";
 
 export default function App() {
     return (
@@ -43,6 +44,7 @@ export default function App() {
                             <Route path="/contact" element={<Contact />} />
                             <Route path="/payment" element={<Payment />} />
                             <Route path="/information" element={<Information />} />
+                            <Route path="/notice" element={<Notice />} />
                         </Routes>
                     </main>
 

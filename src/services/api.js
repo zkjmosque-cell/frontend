@@ -1,7 +1,10 @@
 import axios from "axios";
 
-const API = axios.create({
-    baseURL: import.meta.env.VITE_API_URL,
+const api = axios.create({
+    baseURL:
+        import.meta.env.VITE_API_URL ||
+        "https://mjm-backend-buvj.onrender.com/api", // ✅ hosted fallback
+    withCredentials: true
 });
 
-export default API;
+export default api;

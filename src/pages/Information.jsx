@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import API from "../services/api";
 import {
     Calendar,
     ChevronRight,
@@ -18,13 +19,15 @@ export default function Information() {
     const [currentImgIndex, setCurrentImgIndex] = useState(0);
 
     useEffect(() => {
-        fetch(`${BASE_URL}/api/posts/public`)
-            .then((res) => res.json())
-            .then((data) => {
-                setPosts(data);
+        API.get("/posts/posts")
+            .then(res => {
+                setPosts(res.data);
                 setLoading(false);
             })
-            .catch(() => setLoading(false));
+            .catch((err) => {
+                console.error(err);
+                setLoading(false);
+            });
     }, []);
 
     const nextPost = () => {
@@ -56,7 +59,7 @@ export default function Information() {
 
                 <div className="text-center mb-10 sm:mb-16">
                     <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 italic">
-                        Masjid <span className="text-emerald-600">Announcements</span>
+                        Masjid <span className="text-emerald-600">Events</span>
                     </h1>
                 </div>
 
