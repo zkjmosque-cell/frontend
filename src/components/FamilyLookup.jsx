@@ -6,7 +6,7 @@ export default function FamilyLookup({ onSelect }) {
 
     const handleSearch = () => {
         if (!familyId.trim()) {
-            setError("Please enter Family ID");
+            setError("Please NIC Number");
             return;
         }
 
@@ -17,7 +17,7 @@ export default function FamilyLookup({ onSelect }) {
     return (
         <div className="bg-white shadow rounded-xl p-4 md:p-6">
             <h2 className="text-lg font-semibold mb-3 text-slate-800">
-                Enter Family ID
+                Enter NIC Number
             </h2>
 
             <form
@@ -29,7 +29,7 @@ export default function FamilyLookup({ onSelect }) {
             >
                 <input
                     type="text"
-                    placeholder="123"
+                    placeholder="991911999V"
                     className="border p-2 rounded w-full bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 uppercase"
                     value={familyId}
                     onChange={(e) => setFamilyId(e.target.value.toUpperCase())}

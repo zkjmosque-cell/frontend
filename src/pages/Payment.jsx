@@ -17,6 +17,25 @@ export default function Payment() {
         lookupRef.current?.scrollIntoView({ behavior: "smooth" });
     };
 
+    const maskName = (name) => {
+        if (!name) return "";
+
+        return name
+            .split(" ")
+            .map(word => {
+                // keep initials like H.Y.
+                if (word.includes(".")) return word;
+
+                if (word.length <= 4) return word;
+
+                const start = word.slice(0, 2);
+                const end = word.slice(-2);
+
+                return start + "***" + end;
+            })
+            .join(" ");
+    };
+
     return (
         <div className="w-full bg-[#f8fafc] min-h-screen pb-20 font-sans">
 
@@ -112,13 +131,13 @@ export default function Payment() {
                                             Holder</p>
                                         <h2 className="text-2xl font-bold tracking-tight">
                                             {summary
-                                                ? `${summary.headTitle ? summary.headTitle + " " : ""}${summary.headName}`
+                                                ? `${summary.headTitle ? summary.headTitle + " " : ""}${maskName(summary.headName)}`
                                                 : "Loading Member..."}
                                         </h2>
                                     </div>
 
                                     <div className="space-y-8">
-                                        <DetailRow icon={<CreditCard size={20}/>} label="Family ID" value={familyId}/>
+                                        <DetailRow icon={<CreditCard size={20}/>} label="NIC NUMBER" value={familyId}/>
                                         <DetailRow
                                             icon={<CircleDollarSign size={20}/>}
                                             label="Monthly Fee"
@@ -134,6 +153,16 @@ export default function Payment() {
                             {/* --- RIGHT SIDE GRID --- */}
                             <div className="lg:col-span-8">
                                 <div className="bg-white rounded-[3rem] p-8 md:p-12 shadow-xl border border-slate-100">
+                                    <div
+                                        className="mb-6 p-4 rounded-xl bg-yellow-50 border border-yellow-200 text-yellow-800 text-sm">
+                                        <p className="font-semibold mb-1">
+                                            ⚠️ Notice
+                                        </p>
+                                        <p>
+                                            Website is still under maintenance. Payments are currently being updated.
+                                            Please ignore any errors. Total arrears shown may not be final.
+                                        </p>
+                                    </div>
                                     <PublicMonthGrid
                                         familyId={familyId}
                                         onSummaryLoaded={(data) => setSummary(data)}
