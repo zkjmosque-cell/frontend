@@ -35,16 +35,16 @@ export default function Notice() {
     };
 
     return (
-        <div className="min-h-screen bg-[#FDFDFF] pt-28 pb-20">
-            <div className="max-w-7xl mx-auto px-6">
+        <div className="min-h-screen bg-[#FDFDFF] pt-12 md:pt-16 pb-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 {/* HEADER */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-                    <div>
-                        <span className="inline-flex items-center gap-2 px-3 py-1 mb-4 text-[10px] font-black uppercase tracking-[0.2em] bg-emerald-50 text-emerald-600 rounded-lg">
-                            <Bell size={12} /> Official Bulletin
-                        </span>
-                        <h1 className="text-4xl md:text-5xl font-black text-slate-900 italic">
+                <div className="flex flex-col items-center text-center mb-6">
+
+                    <div className="max-w-2xl mx-auto">
+
+
+                        <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 italic leading-tight mb-2 text-center">
                             Latest <span className="text-emerald-600">Notices</span>
                         </h1>
                     </div>
@@ -55,11 +55,11 @@ export default function Notice() {
                     <p className="text-center">Loading...</p>
                 ) : notices.length === 0 ? (
                     <div className="text-center py-32">
-                        <Inbox className="mx-auto text-gray-300 mb-4" size={48} />
+                        <Inbox className="mx-auto text-gray-300 mb-4" size={48}/>
                         <p className="text-gray-500 font-bold">No notices found</p>
                     </div>
                 ) : (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                         {notices.map((notice, index) => (
                             <NoticeCard
                                 key={notice._id}
@@ -73,11 +73,11 @@ export default function Notice() {
 
             {/* MODAL */}
             <AnimatePresence>
-                {currentNotice && (
+            {currentNotice && (
                     <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
+                        initial={{opacity: 0}}
+                        animate={{opacity: 1}}
+                        exit={{opacity: 0}}
                         className="fixed inset-0 z-[999] flex items-center justify-center bg-black/80 p-4"
                     >
                         {/* CLOSE */}
@@ -85,21 +85,21 @@ export default function Notice() {
                             onClick={() => setSelectedIndex(null)}
                             className="absolute top-5 right-5 text-white z-[1000]"
                         >
-                            <X size={24} />
+                            <X size={24}/>
                         </button>
 
                         <motion.div
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            className="bg-white max-w-2xl w-full rounded-3xl p-6 md:p-8 shadow-2xl overflow-y-auto max-h-[90vh]"
+                            initial={{scale: 0.9, opacity: 0}}
+                            animate={{scale: 1, opacity: 1}}
+                            exit={{scale: 0.9, opacity: 0}}
+                            className="bg-white max-w-2xl w-full rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl overflow-y-auto max-h-[90vh]"
                         >
-                            <h2 className="text-2xl font-bold mb-3">
+                            <h2 className="text-2xl font-bold text-black mb-3">
                                 {currentNotice.title}
                             </h2>
 
                             <p className="text-gray-400 text-sm mb-4 flex items-center gap-2">
-                                <Calendar size={14} />
+                                <Calendar size={14}/>
                                 {new Date(currentNotice.createdAt).toDateString()}
                             </p>
 
@@ -124,7 +124,7 @@ export default function Notice() {
                             </div>
                         </motion.div>
                     </motion.div>
-                )}
+            )}
             </AnimatePresence>
         </div>
     );
@@ -132,24 +132,38 @@ export default function Notice() {
 
 /* CARD */
 
-function NoticeCard({ notice, onReadMore }) {
+function NoticeCard({notice, onReadMore}) {
     return (
-        <div className="bg-white rounded-3xl p-6 shadow hover:shadow-xl transition flex flex-col">
+        <div className="bg-gradient-to-br from-emerald-100 via-white to-emerald-200
+                border border-emerald-300
+                rounded-2xl p-4 md:p-5
+                shadow-sm hover:shadow-xl hover:-translate-y-1
+                transition-all duration-300
+                flex flex-col">
 
-            <h3 className="font-bold text-lg mb-3 line-clamp-2 text-black">
+            {/* Title */}
+            <h3 className="font-bold text-base md:text-lg mb-2 text-gray-900">
                 {notice.title}
             </h3>
 
-            <p className="text-gray-500 text-sm line-clamp-3 mb-6">
+            {/* Date */}
+            <p className="text-xs text-emerald-700 mb-2">
+                {new Date(notice.createdAt).toDateString()}
+            </p>
+
+            {/* Content */}
+            <p className="text-gray-800 text-sm mb-4 leading-relaxed line-clamp-3">
                 {notice.content}
             </p>
 
+            {/* Button */}
             <button
                 onClick={onReadMore}
-                className="mt-auto text-emerald-600 text-sm flex items-center gap-1"
+                className="mt-auto text-emerald-700 font-semibold text-sm flex items-center gap-1 hover:underline"
             >
-                Read Full Notice <ChevronRight size={14} />
+                Read Full Notice <ChevronRight size={14}/>
             </button>
         </div>
+
     );
 }

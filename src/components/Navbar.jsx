@@ -25,14 +25,15 @@ export default function Navbar() {
     return (
         <header className="fixed top-0 inset-x-0 z-[100] flex justify-center p-2 md:p-4 transition-all duration-500">
             <nav className={`
-                pointer-events-auto transition-all duration-500 ease-in-out
-                flex items-center justify-between
-                px-4 md:px-6 h-12 md:h-14 rounded-2xl border
-                ${scrolled
-                ? "w-full max-w-4xl bg-white/70 backdrop-blur-md border-white/20 shadow-xl shadow-black/5"
-                : "w-full max-w-7xl bg-white border-transparent shadow-none"
+    pointer-events-auto transition-all duration-500 ease-in-out transform
+    flex items-center justify-between
+    ${scrolled ? "px-4 ${scrolled ? \"h-12\" : \"h-14 md:h-16\"}" : "px-6 md:px-8 h-14 md:h-16"}
+    rounded-2xl border
+    ${scrolled
+                ? "w-full max-w-4xl bg-white/90 backdrop-blur-md border-gray-200 shadow-lg"
+                : "w-full max-w-7xl bg-white border-gray-100 shadow-sm"
             }
-            `}>
+`}>
 
                 {/* LOGO SECTION - Smaller & Sleeker */}
                 <Link to="/" className="flex items-center gap-2.5 group">
@@ -40,15 +41,17 @@ export default function Navbar() {
                         <img
                             src="/logo.png"
                             alt="Logo"
-                            className="w-7 h-7 md:w-8 md:h-8 object-contain transition-transform duration-500 group-hover:rotate-[10deg]"
+                            className="w-6 h-6 md:w-7 md:h-7 object-contain transition-transform duration-500 group-hover:rotate-[10deg]"
                         />
                     </div>
 
                     <div className="flex flex-col border-l border-slate-100 pl-2.5">
-                        <span className="font-black text-slate-900 text-[11px] md:text-[13px] tracking-tighter leading-none uppercase italic">
+                        <span
+                            className="font-black text-slate-900 text-[11px] md:text-[13px] tracking-tighter leading-none uppercase italic">
                             Muhiyaddeen <span className="text-emerald-600">Jummah Masjid</span>
                         </span>
-                        <span className="text-[8px] md:text-[9px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-0.5">
+                        <span
+                            className="text-[8px] md:text-[9px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-0.5">
                             Koledanda, Weligama
                         </span>
                     </div>
@@ -70,7 +73,7 @@ export default function Navbar() {
                                 {isActive && (
                                     <motion.div
                                         layoutId="navAction"
-                                        className="absolute inset-0 bg-emerald-600 rounded-full shadow-md shadow-emerald-200 z-0"
+                                        className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-full shadow-lg shadow-emerald-200 z-0"
                                     />
                                 )}
                                 <span className="relative z-10">{item.name}</span>
@@ -93,9 +96,12 @@ export default function Navbar() {
                         onClick={() => setIsOpen(!isOpen)}
                         className="lg:hidden flex flex-col gap-1 p-1.5 hover:bg-slate-50 rounded-lg transition-colors"
                     >
-                        <div className={`h-[1.5px] w-5 bg-slate-900 transition-all ${isOpen ? "rotate-45 translate-y-1.5" : ""}`}/>
-                        <div className={`h-[1.5px] w-4 bg-slate-900 ml-auto transition-all ${isOpen ? "opacity-0" : ""}`}/>
-                        <div className={`h-[1.5px] w-5 bg-slate-900 transition-all ${isOpen ? "-rotate-45 -translate-y-1.5" : ""}`}/>
+                        <div
+                            className={`h-[1.5px] w-5 bg-slate-900 transition-all ${isOpen ? "rotate-45 translate-y-1.5" : ""}`}/>
+                        <div
+                            className={`h-[1.5px] w-4 bg-slate-900 ml-auto transition-all ${isOpen ? "opacity-0" : ""}`}/>
+                        <div
+                            className={`h-[1.5px] w-5 bg-slate-900 transition-all ${isOpen ? "-rotate-45 -translate-y-1.5" : ""}`}/>
                     </button>
                 </div>
             </nav>
