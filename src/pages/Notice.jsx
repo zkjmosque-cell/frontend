@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
     Bell,
-    Calendar,
     ChevronRight,
     Layers,
     FileText,
@@ -10,7 +9,7 @@ import {
 } from "lucide-react";
 import API from "../services/api";
 
-const BASE_URL = "http://localhost:5000"; // Adjust based on your backend
+const BASE_URL = "http://localhost:5000";
 
 export default function Notice() {
     const [notices, setNotices] = useState([]);
@@ -24,9 +23,9 @@ export default function Notice() {
         try {
             const res = await API.get("/posts/notices");
             setNotices(res.data);
-            setLoading(false);
         } catch (err) {
             console.error("Error fetching notices:", err);
+        } finally {
             setLoading(false);
         }
     };
@@ -35,11 +34,11 @@ export default function Notice() {
         <div className="min-h-screen bg-[#FDFDFF] pt-28 pb-20 selection:bg-emerald-100">
             <div className="max-w-7xl mx-auto px-6">
 
-                {/* --- HEADER --- */}
+                {/* HEADER */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                     <div>
                         <span className="inline-flex items-center gap-2 px-3 py-1 mb-4 text-[10px] font-black uppercase tracking-[0.2em] bg-emerald-50 text-emerald-600 rounded-lg">
-                           <Bell size={12} strokeWidth={3} /> Official Bulletin
+                            <Bell size={12} strokeWidth={3} /> Official Bulletin
                         </span>
                         <h1 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
                             Latest <span className="text-emerald-600">Notices</span>
@@ -50,7 +49,7 @@ export default function Notice() {
                     </p>
                 </div>
 
-                {/* --- CONTENT --- */}
+                {/* CONTENT */}
                 {loading ? (
                     <div className="flex justify-center py-20">
                         <div className="w-8 h-8 border-2 border-emerald-600 border-t-transparent animate-spin rounded-full" />
@@ -58,7 +57,9 @@ export default function Notice() {
                 ) : notices.length === 0 ? (
                     <div className="text-center py-32 bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-200">
                         <Inbox className="mx-auto text-slate-300 mb-4" size={48} strokeWidth={1} />
-                        <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">No active notices found</p>
+                        <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">
+                            No active notices found
+                        </p>
                     </div>
                 ) : (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
@@ -73,10 +74,15 @@ export default function Notice() {
 }
 
 function NoticeCard({ notice, index }) {
-    // Logic to pick the first image or a placeholder
-    const firstImage = notice.images?.length > 0 ? `${BASE_URL}${notice.images[0]}` : null;
-    const date = new Date(notice.createdAt).toLocaleDateString('en-US', {
-        month: 'short', day: 'numeric', year: 'numeric'
+    const [expanded, setExpanded] = useState(false);
+
+    const firstImage =
+        notice.images?.length > 0 ? `${BASE_URL}${notice.images[0]}` : null;
+
+    const date = new Date(notice.createdAt).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
     });
 
     return (
@@ -84,9 +90,11 @@ function NoticeCard({ notice, index }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="group relative bg-white border border-slate-100 rounded-[2.5rem] p-2 hover:shadow-2xl hover:shadow-emerald-900/10 transition-all duration-500 flex flex-col h-full"
+            className={`group relative bg-white border rounded-[2.5rem] p-2 transition-all duration-500 flex flex-col h-full
+                ${expanded ? "shadow-2xl shadow-emerald-900/20 border-emerald-200" : "border-slate-100 hover:shadow-2xl hover:shadow-emerald-900/10"}
+            `}
         >
-            {/* Visual Header (Image or Icon) */}
+            {/* IMAGE */}
             <div className="relative h-48 w-full overflow-hidden rounded-[2rem] bg-slate-50 flex items-center justify-center">
                 {firstImage ? (
                     <img
@@ -95,45 +103,62 @@ function NoticeCard({ notice, index }) {
                         alt=""
                     />
                 ) : (
-                    <div className="text-emerald-100 group-hover:text-emerald-200 transition-colors">
+                    <div className="text-emerald-100 group-hover:text-emerald-200">
                         <FileText size={80} strokeWidth={1} />
                     </div>
                 )}
 
-                {/* Multi-Image Indicator Badge */}
                 {notice.images?.length > 1 && (
                     <div className="absolute top-4 right-4 bg-black/40 backdrop-blur-md text-white px-3 py-1.5 rounded-2xl flex items-center gap-2 text-[10px] font-bold">
                         <Layers size={14} /> +{notice.images.length - 1}
                     </div>
                 )}
 
-                {/* Floating Date */}
-                <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-sm text-[10px] font-black text-slate-800 uppercase tracking-widest">
+                <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl text-[10px] font-black text-slate-800 uppercase tracking-widest">
                     {date}
                 </div>
             </div>
 
-            {/* Content Section */}
+            {/* CONTENT */}
             <div className="p-6 md:p-8 flex flex-col flex-grow">
-                <h2 className="text-xl font-black text-slate-900 mb-4 leading-tight group-hover:text-emerald-600 transition-colors line-clamp-2 italic tracking-tight">
+                <h2 className="text-xl font-black text-slate-900 mb-4 leading-tight group-hover:text-emerald-600 line-clamp-2 italic">
                     {notice.title}
                 </h2>
-                <p className="text-slate-500 text-sm leading-relaxed line-clamp-3 mb-8 font-medium">
+
+                <p
+                    className={`text-slate-500 text-sm leading-relaxed mb-8 font-medium transition-all duration-300 ${
+                        expanded ? "" : "line-clamp-3"
+                    }`}
+                >
                     {notice.content}
                 </p>
 
-                {/* Bottom Bar */}
+                {/* BUTTON */}
                 <div className="mt-auto pt-6 border-t border-slate-50 flex items-center justify-between">
-                    <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-600 group/btn">
-                        Read Full Notice
-                        <ChevronRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
+                    <button
+                        onClick={() => setExpanded(!expanded)}
+                        className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-600 group/btn"
+                    >
+                        {expanded ? "Show Less" : "Read Full Notice"}
+                        <ChevronRight
+                            size={14}
+                            className={`transition-transform ${
+                                expanded ? "rotate-90" : ""
+                            }`}
+                        />
                     </button>
 
-                    {/* Tiny visual avatars of other images if they exist */}
                     <div className="flex -space-x-2">
                         {notice.images?.slice(1, 4).map((img, i) => (
-                            <div key={i} className="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
-                                <img src={`${BASE_URL}${img}`} className="w-full h-full object-cover" alt="" />
+                            <div
+                                key={i}
+                                className="w-6 h-6 rounded-full border-2 border-white overflow-hidden"
+                            >
+                                <img
+                                    src={`${BASE_URL}${img}`}
+                                    className="w-full h-full object-cover"
+                                    alt=""
+                                />
                             </div>
                         ))}
                     </div>
@@ -141,4 +166,4 @@ function NoticeCard({ notice, index }) {
             </div>
         </motion.div>
     );
-}
+}s
