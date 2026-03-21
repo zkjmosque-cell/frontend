@@ -50,6 +50,11 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
                 setNotFound(true);
                 setSummary(null);
                 setPaidMonths([]);
+
+                // 🔥 ADD THIS LINE (MOST IMPORTANT)
+                if (onSummaryLoaded) {
+                    onSummaryLoaded(null);
+                }
             }
         }
     }, [familyId, selectedYear]);

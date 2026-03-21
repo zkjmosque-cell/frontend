@@ -1,3 +1,4 @@
+import API from "../services/api";
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -11,6 +12,8 @@ import mosqueImg from "../../public/mosque-bg.jpg";
 export default function Payment() {
     const [familyId, setFamilyId] = useState(null);
     const [summary, setSummary] = useState(null); // Stores the dynamic API data
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
     const lookupRef = useRef(null);
 
     const scrollToLookup = () => {
@@ -107,14 +110,26 @@ export default function Payment() {
             <div ref={lookupRef} className="max-w-7xl mx-auto -mt-0 px-6 relative z-20">
                 <div
                     className="bg-white p-6 rounded-[2.5rem] shadow-2xl border border-slate-200/60 max-w-2xl mx-auto mb-16">
-                    <FamilyLookup onSelect={(data) => {
-                        setFamilyId(data.familyId || data);
-                        setSummary(null); // Clear previous data while loading new
-                    }}/>
+                    <FamilyLookup
+                        onSelect={(nic) => {
+                            console.log("NIC RECEIVED:", nic);
+
+                            setError("");
+                            setSummary(null);
+
+                            // ✅ JUST SET NIC — let PublicMonthGrid handle API
+                            setFamilyId(nic);
+                        }}
+                    />
                 </div>
 
+                {error && (
+                    <p className="text-center text-red-500 mt-4 font-semibold">
+                         {error}
+                    </p>
+                )}
                 <AnimatePresence mode="wait">
-                    {familyId ? (
+                    {familyId && !error ? (
                         <motion.div key={familyId} initial={{opacity: 0, y: 30}} animate={{opacity: 1, y: 0}}
                                     className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
 
@@ -165,17 +180,28 @@ export default function Payment() {
                                     </div>
                                     <PublicMonthGrid
                                         familyId={familyId}
-                                        onSummaryLoaded={(data) => setSummary(data)}
+                                        onSummaryLoaded={(data) => {
+                                            if (!data || Object.keys(data).length === 0) {
+                                                setError("User Not Found");
+                                                setSummary(null);
+                                                // ❌ REMOVE setFamilyId(null)
+                                            } else {
+                                                setSummary(data);
+                                                setError("");
+                                            }
+                                        }}
                                     />
                                 </div>
                             </div>
                         </motion.div>
-                    ) : (
-                        <div
-                            className="text-center py-24 bg-white/50 border-2 border-dashed border-slate-200 rounded-[3rem]">
-                            <p className="text-slate-400 font-bold">Search and select your family to proceed.</p>
+                    ) : !error ? (
+                        // ✅ DEFAULT MESSAGE
+                        <div className="text-center py-24 bg-white/50 border-2 border-dashed border-slate-200 rounded-[3rem]">
+                            <p className="text-slate-400 font-bold">
+                                Search and select your family to proceed.
+                            </p>
                         </div>
-                    )}
+                    ) : null}
                 </AnimatePresence>
             </div>
         </div>

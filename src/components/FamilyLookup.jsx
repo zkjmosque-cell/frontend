@@ -6,12 +6,18 @@ export default function FamilyLookup({ onSelect }) {
 
     const handleSearch = () => {
         if (!familyId.trim()) {
-            setError("Please NIC Number");
+            setError("Please enter NIC number");
             return;
         }
 
         setError("");
-        onSelect(familyId.trim().toUpperCase()); // send F001
+
+        const nic = familyId.trim().toUpperCase();
+
+        onSelect(nic);
+
+        // 🔥 CLEAR INPUT AFTER SEARCH
+        setFamilyId("");
     };
 
     return (
@@ -42,10 +48,10 @@ export default function FamilyLookup({ onSelect }) {
                     Continue
                 </button>
             </form>
-    {
-        error && <p className="text-red-500 mt-2">{error}</p>
-    }
-</div>
-)
-    ;
+            {
+                error && <p className="text-red-500 mt-2">{error}</p>
+            }
+        </div>
+    )
+        ;
 }
