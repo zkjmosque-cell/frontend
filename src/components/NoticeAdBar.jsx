@@ -2,9 +2,21 @@ import { Megaphone, MapPin, Phone, ArrowUpRight, ShieldCheck } from "lucide-reac
 
 export default function RefinedEliteBar() {
     const ads = [
-        { shop: "Al-Barakah Grocers", service: "Artisan Halal Meats", address: "12 High St, London", phone: "077 123 4567" },
+        {
+            shop: "Advertise Here",
+            service: "Promote your business to the community",
+            address: "Limited slots available",
+            phone: "077 588 6565",
+            isPromo: true
+        },
         { shop: "Elite Tech Repairs", service: "Apple Specialist", address: "Unit 4, Mall", phone: "078 999 8888" },
-        { shop: "Noor Education", service: "Private Tutoring", address: "Mosque West Wing", phone: "079 444 5555" },
+        {
+            shop: "Advertise Here",
+            service: "Promote your business to the community",
+            address: "Limited slots available",
+            phone: "077 588 6565",
+            isPromo: true
+        },
         { shop: "Tayyib Catering", service: "Bespoke Event Dining", address: "City Delivery", phone: "077 000 1111" }
     ];
 
