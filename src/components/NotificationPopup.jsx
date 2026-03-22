@@ -21,7 +21,8 @@ const PremiumNotice = () => {
 
                 if (res.data && !sessionStorage.getItem("popupShown")) {
                     setNotice(res.data);
-                    setTimeout(() => setShow(true), 1000);
+                    // Shorter delay for better UX on mobile
+                    setTimeout(() => setShow(true), 800);
                     sessionStorage.setItem("popupShown", "true");
                 }
             } catch (err) {
@@ -32,9 +33,8 @@ const PremiumNotice = () => {
         fetchLatest();
     }, []);
 
-    // Clean close function
     const closePopup = (e) => {
-        e.stopPropagation();
+        e?.stopPropagation();
         setShow(false);
     };
 
@@ -44,59 +44,61 @@ const PremiumNotice = () => {
         <AnimatePresence>
             {show && (
                 <motion.div
-                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                    // Mobile: Bottom Center | Desktop: Bottom Right
+                    initial={{ opacity: 0, y: 50, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-                    className="fixed bottom-8 right-8 z-[9999] w-[380px]"
+                    className="fixed bottom-4 left-4 right-4 z-[9999] mx-auto max-w-[400px] sm:bottom-8 sm:right-8 sm:left-auto sm:mx-0 sm:w-[380px]"
                 >
-                    <div className="relative overflow-hidden rounded-[24px] border border-white/40 bg-white/90 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.15)] backdrop-blur-md">
+                    <div className="relative overflow-hidden rounded-[24px] border border-white/40 bg-white/95 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] backdrop-blur-md sm:p-6">
 
-                        {/* Top Close Button - Fixed */}
+                        {/* Close Button - Increased touch target for mobile */}
                         <button
                             onClick={closePopup}
-                            className="absolute right-5 top-5 z-10 p-1 text-gray-400 transition-all hover:rotate-90 hover:text-gray-900"
+                            className="absolute right-4 top-4 z-10 p-2 text-gray-400 transition-all hover:rotate-90 hover:text-gray-900 active:scale-95"
                         >
                             <X size={20} />
                         </button>
 
-                        <div className="flex gap-4">
-                            {/* Icon Wrapper */}
+                        <div className="flex flex-row items-start gap-4">
+                            {/* Icon Wrapper - Hidden on very small screens to save space if needed,
+                                but kept here for the "premium" look */}
                             <div className="relative shrink-0">
-                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#059669] text-white shadow-lg shadow-emerald-100">
-                                    <Zap size={26} fill="white" />
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#059669] text-white shadow-lg shadow-emerald-100 sm:h-14 sm:w-14">
+                                    <Zap size={22} fill="white" className="sm:size-[26px]" />
                                 </div>
-                                <span className="absolute -right-1 -top-1 flex h-4 w-4">
+                                <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5 sm:h-4 sm:w-4">
                                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                                    <span className="relative inline-flex h-4 w-4 rounded-full border-2 border-white bg-emerald-500"></span>
+                                    <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500 sm:h-4 sm:w-4"></span>
                                 </span>
                             </div>
 
                             {/* Text Content */}
-                            <div className="flex-1 pt-1">
+                            <div className="flex-1 pt-0.5">
                                 <div className="mb-1 flex items-center gap-2">
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#059669]">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#059669] sm:text-[11px]">
                                         New Update
                                     </span>
                                     <span className="h-1 w-1 rounded-full bg-gray-300" />
-                                    <span className="text-[11px] font-medium text-gray-400">Just now</span>
+                                    <span className="text-[10px] font-medium text-gray-400 sm:text-[11px]">Just now</span>
                                 </div>
-                                <h3 className="text-[18px] font-bold leading-tight text-gray-900">
+                                <h3 className="pr-6 text-[16px] font-bold leading-tight text-gray-900 sm:pr-0 sm:text-[18px]">
                                     {notice.title}
                                 </h3>
-                                <p className="mt-1 text-[14px] leading-relaxed text-gray-500 line-clamp-2">
+                                <p className="mt-1 text-[13px] leading-relaxed text-gray-500 line-clamp-2 sm:text-[14px]">
                                     {notice.content}
                                 </p>
                             </div>
                         </div>
 
                         {/* Divider */}
-                        <div className="my-5 h-[1px] w-full bg-gray-100" />
+                        <div className="my-4 h-[1px] w-full bg-gray-100 sm:my-5" />
 
                         {/* Bottom Actions */}
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-3">
                             <button
                                 onClick={closePopup}
-                                className="text-[13px] font-bold text-gray-400 transition-colors hover:text-gray-600"
+                                className="px-2 py-1 text-[13px] font-bold text-gray-400 transition-colors hover:text-gray-600"
                             >
                                 Not now
                             </button>
@@ -105,7 +107,7 @@ const PremiumNotice = () => {
                                     setShow(false);
                                     navigate(notice.type === "notice" ? "/notice" : "/information");
                                 }}
-                                className="flex items-center gap-2 rounded-xl bg-[#ecfdf5] px-5 py-2.5 text-[14px] font-bold text-[#065f46] transition-all hover:bg-[#059669] hover:text-white group"
+                                className="group flex items-center gap-2 rounded-xl bg-[#ecfdf5] px-4 py-2 text-[13px] font-bold text-[#065f46] transition-all hover:bg-[#059669] hover:text-white active:scale-95 sm:px-5 sm:py-2.5 sm:text-[14px]"
                             >
                                 View details
                                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
