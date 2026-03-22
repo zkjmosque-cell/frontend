@@ -113,3 +113,17 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+@keyframes marqueeSmooth {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeSmooth 30s linear infinite;
+  min-width: 200%;
+}
