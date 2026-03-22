@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import NotificationPopup from "/src/components/NotificationPopup.jsx";
 import {
     HeartHandshake,
     ShieldCheck,
@@ -12,6 +13,8 @@ import mosqueImg from "../../public/mosque-bg.jpg";
 export default function Home() {
     return (
         <div className="min-h-screen w-full bg-[#FCFDFD] font-sans selection:bg-emerald-100">
+
+
 
             {/* --- PREMIUM HERO SECTION --- */}
             <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden pt-24">

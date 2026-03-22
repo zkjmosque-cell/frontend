@@ -4,6 +4,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Payment from "./pages/Payment";
 import Information from "./pages/Information";
+import NotificationPopup from "./components/NotificationPopup";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -13,6 +14,7 @@ import Notice from "./pages/Notice";
 
 export default function App() {
     return (
+
         <div className="relative min-h-screen bg-gradient-to-br from-white via-emerald-50/40 to-emerald-100/30 overflow-x-hidden">
 
             {/* 🌙 GLOBAL ISLAMIC PATTERN OVERLAY */}
@@ -32,6 +34,7 @@ export default function App() {
             <div className="pointer-events-none absolute bottom-[10%] right-[-5%] w-[30%] h-[30%] rounded-full bg-emerald-300/10 blur-[100px]"></div>
 
             <BrowserRouter>
+                <NotificationPopup />
                 <ScrollToTop />
 
                 <div className="relative z-10 flex flex-col min-h-screen">

@@ -9,6 +9,9 @@ export default function Notice() {
     const [loading, setLoading] = useState(true);
     const [selectedIndex, setSelectedIndex] = useState(null);
 
+    // State to track IDs of notices that have been "read"
+    const [readNoticeIds, setReadNoticeIds] = useState(new Set());
+
     useEffect(() => {
         fetchNotices();
     }, []);
@@ -22,6 +25,12 @@ export default function Notice() {
         } finally {
             setLoading(false);
         }
+    };
+
+    // Helper to open modal and mark as read
+    const handleOpenNotice = (index, id) => {
+        setSelectedIndex(index);
+        setReadNoticeIds((prev) => new Set(prev).add(id));
     };
 
     const currentNotice =
@@ -54,7 +63,9 @@ export default function Notice() {
                             <NoticeCard
                                 key={notice._id}
                                 notice={notice}
-                                onReadMore={() => setSelectedIndex(index)}
+                                // Pass whether this specific ID exists in our "read" Set
+                                isRead={readNoticeIds.has(notice._id)}
+                                onReadMore={() => handleOpenNotice(index, notice._id)}
                             />
                         ))}
                     </div>
@@ -77,7 +88,7 @@ export default function Notice() {
                     >
                         <button
                             onClick={() => setSelectedIndex(null)}
-                            className="absolute top-5 right-5 text-white"
+                            className="absolute top-5 right-5 text-white hover:scale-110 transition-transform"
                         >
                             <X size={24} />
                         </button>
@@ -88,7 +99,7 @@ export default function Notice() {
                             exit={{ scale: 0.9, opacity: 0 }}
                             className="bg-white max-w-2xl w-full rounded-2xl p-4 md:p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
                         >
-                            <h2 className="text-xl md:text-2xl font-bold mb-3">
+                            <h2 className="text-xl md:text-2xl font-bold mb-3 text-black">
                                 {currentNotice.title}
                             </h2>
 
@@ -108,30 +119,39 @@ export default function Notice() {
     );
 }
 
-/* CARD */
-
-function NoticeCard({ notice, onReadMore }) {
+/* CARD COMPONENT */
+function NoticeCard({ notice, onReadMore, isRead }) {
     return (
-        <div className="bg-white border border-gray-200 rounded-2xl p-4 md:p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+        <div className="relative rounded-2xl p-[1px] bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
 
-            <h3 className="font-bold text-base md:text-lg mb-2 text-gray-900">
-                {notice.title}
-            </h3>
+            {/* Inner Card */}
+            <div className="bg-gradient-to-br from-[#f0fdf4] to-[#d1fae5] rounded-2xl p-4 md:p-5 h-full flex flex-col">
 
-            <p className="text-xs text-emerald-600 mb-2">
-                {new Date(notice.createdAt).toDateString()}
-            </p>
+                {/* The Title:
+                    If isRead is true, it becomes 'text-black'.
+                    Otherwise, it stays 'text-slate-600' (or your preferred 'unread' color).
+                */}
+                <h3 className={`font-bold text-base md:text-lg mb-2 transition-colors duration-300 ${
+                    isRead ? "text-black" : "text-slate-600"
+                }`}>
+                    {notice.title}
+                </h3>
 
-            <p className="text-gray-600 text-sm mb-4 line-clamp-3">
-                {notice.content}
-            </p>
+                <p className="text-xs text-emerald-700 mb-2">
+                    {new Date(notice.createdAt).toDateString()}
+                </p>
 
-            <button
-                onClick={onReadMore}
-                className="mt-auto text-emerald-600 font-semibold text-sm flex items-center gap-1 hover:underline"
-            >
-                Read Full Notice <ChevronRight size={14} />
-            </button>
+                <p className="text-gray-700 text-sm mb-4 line-clamp-3">
+                    {notice.content}
+                </p>
+
+                <button
+                    onClick={onReadMore}
+                    className="mt-auto text-emerald-700 font-semibold text-sm flex items-center gap-1 hover:underline"
+                >
+                    Read Full Notice →
+                </button>
+            </div>
         </div>
     );
 }
