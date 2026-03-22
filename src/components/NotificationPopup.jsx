@@ -9,8 +9,10 @@ const PremiumNotice = () => {
     const [notice, setNotice] = useState(null);
     const navigate = useNavigate();
     const hasFetched = useRef(false);
+    const autoCloseTimer = useRef(null);
 
     useEffect(() => {
+        // Prevent double-fetching in React Strict Mode
         if (hasFetched.current) return;
         hasFetched.current = true;
 
@@ -19,9 +21,20 @@ const PremiumNotice = () => {
                 const API = import.meta.env.VITE_API_URL;
                 const res = await axios.get(`${API}/posts/latest-notice`);
 
+                // Only show if we have data and it hasn't been shown in this session
                 if (res.data && !sessionStorage.getItem("popupShown")) {
                     setNotice(res.data);
-                    setTimeout(() => setShow(true), 800);
+
+                    // Show popup after 800ms delay
+                    setTimeout(() => {
+                        setShow(true);
+
+                        // Start the 6-second countdown to disappear
+                        autoCloseTimer.current = setTimeout(() => {
+                            setShow(false);
+                        }, 8000);
+                    }, 800);
+
                     sessionStorage.setItem("popupShown", "true");
                 }
             } catch (err) {
@@ -30,10 +43,17 @@ const PremiumNotice = () => {
         };
 
         fetchLatest();
+
+        // Cleanup: Clear timer if component unmounts
+        return () => {
+            if (autoCloseTimer.current) clearTimeout(autoCloseTimer.current);
+        };
     }, []);
 
     const closePopup = (e) => {
         e?.stopPropagation();
+        // Clear timer if closed manually to avoid background execution
+        if (autoCloseTimer.current) clearTimeout(autoCloseTimer.current);
         setShow(false);
     };
 
@@ -48,17 +68,13 @@ const PremiumNotice = () => {
                     exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
                     className="fixed bottom-6 left-4 right-4 z-[9999] mx-auto w-full max-w-[350px] sm:right-8 sm:left-auto sm:mx-0 sm:w-[380px]"
                 >
-                    {/* Glass Container
-                        - bg-white/40: Low opacity lets background colors bleed through
-                        - backdrop-blur-xl: Creates the "frosted" look
-                        - border-white/50: Thin light border mimics glass edge
-                    */}
+                    {/* Glass Container */}
                     <div className="relative overflow-hidden rounded-[28px] border border-white/50 bg-white/40 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.1)] backdrop-blur-xl">
 
-                        {/* Subtle Green Glow behind the card for depth */}
+                        {/* Subtle Green Glow */}
                         <div className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-emerald-500/10 blur-3xl" />
 
-                        {/* Close Button - Solid Black */}
+                        {/* Close Button */}
                         <button
                             onClick={closePopup}
                             className="absolute right-4 top-4 z-10 p-1 text-black transition-transform hover:scale-110 active:scale-90"
@@ -80,19 +96,19 @@ const PremiumNotice = () => {
                                     </span>
                                 </div>
 
-                                {/* Title - Pure Black 900 weight */}
+                                {/* Title */}
                                 <h3 className="pr-6 text-[17px] font-black leading-[1.3] tracking-tight text-black sm:text-[18px]">
                                     {notice.title}
                                 </h3>
 
-                                {/* Content - Sharp Black 800 weight */}
+                                {/* Content */}
                                 <p className="mt-1 text-[13.5px] font-extrabold leading-relaxed text-black/90 line-clamp-2">
                                     {notice.content}
                                 </p>
                             </div>
                         </div>
 
-                        {/* Divider - Semi-transparent black line */}
+                        {/* Divider */}
                         <div className="my-4 h-[1px] w-full bg-black/10" />
 
                         {/* Action Area */}
@@ -106,6 +122,7 @@ const PremiumNotice = () => {
 
                             <button
                                 onClick={() => {
+                                    if (autoCloseTimer.current) clearTimeout(autoCloseTimer.current);
                                     setShow(false);
                                     navigate(notice.type === "notice" ? "/notice" : "/information");
                                 }}
