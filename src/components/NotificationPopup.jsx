@@ -23,19 +23,25 @@ const PremiumNotice = () => {
 
                 // Only show if we have data and it hasn't been shown in this session
                 if (res.data && !sessionStorage.getItem("popupShown")) {
-                    setNotice(res.data);
+                    const createdTime = new Date(res.data.createdAt).getTime();
+                    const now = new Date().getTime();
 
-                    // Show popup after 800ms delay
-                    setTimeout(() => {
-                        setShow(true);
+                    const diffInHours = (now - createdTime) / (1000 * 60 * 60);
 
-                        // Start the 6-second countdown to disappear
-                        autoCloseTimer.current = setTimeout(() => {
-                            setShow(false);
-                        }, 8000);
-                    }, 800);
+                    // Only show after 24 hours
+                    if (diffInHours <= 24 && !sessionStorage.getItem("popupShown")) {
+                        setNotice(res.data);
 
-                    sessionStorage.setItem("popupShown", "true");
+                        setTimeout(() => {
+                            setShow(true);
+
+                            autoCloseTimer.current = setTimeout(() => {
+                                setShow(false);
+                            }, 8000);
+                        }, 800);
+
+                        sessionStorage.setItem("popupShown", "true");
+                    }
                 }
             } catch (err) {
                 console.error("API Error:", err);
