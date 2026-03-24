@@ -60,6 +60,25 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
     }, [familyId, selectedYear]);
 
     useEffect(() => {
+        if (!window.payhere) return;
+
+        window.payhere.onCompleted = function (orderId) {
+            console.log("Payment completed:", orderId);
+            alert("Payment is being processed...");
+            fetchData();
+        };
+
+        window.payhere.onDismissed = function () {
+            console.log("Payment dismissed");
+        };
+
+        window.payhere.onError = function (error) {
+            console.log("Error:", error);
+        };
+    }, [fetchData]);
+
+
+    useEffect(() => {
         if (familyId) {
             fetchData();
 
@@ -112,32 +131,40 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
 
             const { paymentId, amount, merchantId, hash } = res.data;
 
-            const notifyUrl = "https://YOUR-NGROK-URL/api/payments/notify";
+            if (!window.payhere) {
+                alert("Payment system not loaded. Refresh page.");
+                return;
+            }
 
-            const form = document.createElement("form");
-            form.method = "POST";
-            form.action = "https://sandbox.payhere.lk/pay/checkout";
+            const payment = {
+                sandbox: true,
+                merchant_id: merchantId,
+                return_url: "http://localhost:5173/success",
+                cancel_url: "http://localhost:5173/payment",
+                notify_url: "https://mjm-backend-buvj.onrender.com/api/payments/notify",
 
-            const addInput = (name, value) => {
-                const input = document.createElement("input");
-                input.type = "hidden";
-                input.name = name;
-                input.value = value;
-                form.appendChild(input);
+                order_id: paymentId,
+                items: `Mosque Payment (${selectedMonths.join(",")})`,
+                currency: "LKR",
+                amount: amount,
+                hash: hash,
+
+                first_name: summary?.headName || "User",
+                last_name: "",
+                email: "user@email.com",
+                phone: "0771234567",
+                address: "Sri Lanka",
+                city: "Colombo",
+                country: "Sri Lanka",
+
+                custom_1: familyId,
+                custom_2: JSON.stringify({
+                    months: selectedMonths,
+                    year: selectedYear
+                })
             };
 
-            addInput("merchant_id", merchantId);
-            addInput("return_url", "http://localhost:5173/success");
-            addInput("cancel_url", "http://localhost:5173/payment");
-            addInput("notify_url", notifyUrl);
-            addInput("order_id", paymentId);
-            addInput("items", "Mosque Monthly Payment");
-            addInput("currency", "LKR");
-            addInput("amount", amount);
-            addInput("hash", hash);
-
-            document.body.appendChild(form);
-            form.submit();
+            window.payhere.startPayment(payment);
 
         } catch (error) {
             console.error("Payment error:", error);
