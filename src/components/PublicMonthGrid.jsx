@@ -60,22 +60,27 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
     }, [familyId, selectedYear]);
 
     useEffect(() => {
-        if (!window.payhere) return;
+        const interval = setInterval(() => {
+            if (window.payhere) {
+                window.payhere.onCompleted = function (orderId) {
+                    console.log("Payment completed:", orderId);
+                    window.location.href = "/success";
+                };
 
-        window.payhere.onCompleted = function (orderId) {
-            console.log("Payment completed:", orderId);
-            alert("Payment is being processed...");
-            fetchData();
-        };
+                window.payhere.onDismissed = function () {
+                    console.log("Payment dismissed");
+                };
 
-        window.payhere.onDismissed = function () {
-            console.log("Payment dismissed");
-        };
+                window.payhere.onError = function (error) {
+                    console.log("Error:", error);
+                };
 
-        window.payhere.onError = function (error) {
-            console.log("Error:", error);
-        };
-    }, [fetchData]);
+                clearInterval(interval);
+            }
+        }, 500);
+
+        return () => clearInterval(interval);
+    }, []);
 
 
     useEffect(() => {
@@ -103,7 +108,7 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
     const safeAmount = Number(summary?.monthlyAmount) || 0;
 
     const toggleMonth = (month) => {
-        if (isPaid(month)) return; // block paid only
+        if (isPaid(month) || isFuture(month)) return;
 
         setSelectedMonths(prev =>
             prev.includes(month)
@@ -118,16 +123,26 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
     // HANDLE PAYMENT
     // ================================
     const handlePayment = async () => {
+
+        console.log("TEST VERSION 2"); // 👈 ADD HERE
+
         if (selectedMonths.length === 0) return;
+
+
+        console.log("BASE URL:", API.defaults.baseURL);
+        console.log("FULL URL:", API.defaults.baseURL + "/payments/initiate");
 
         try {
             setPaying(true);
 
-            const res = await API.post("/payments/initiate", {
-                familyId,
-                months: selectedMonths,
-                year: selectedYear
-            });
+            const res = await API.post(
+                "https://mjm-backend-buvj.onrender.com/api/payments/initiate",
+                {
+                    familyId,
+                    months: selectedMonths,
+                    year: selectedYear
+                }
+            );
 
             const { paymentId, amount, merchantId, hash } = res.data;
 
@@ -139,8 +154,8 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
             const payment = {
                 sandbox: true,
                 merchant_id: merchantId,
-                return_url: "http://localhost:5173/success",
-                cancel_url: "http://localhost:5173/payment",
+                return_url: "https://mjmk.lk/success",
+                cancel_url: "https://mjmk.lk/payment",
                 notify_url: "https://mjm-backend-buvj.onrender.com/api/payments/notify",
 
                 order_id: paymentId,
