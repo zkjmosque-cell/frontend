@@ -5,6 +5,9 @@ import Contact from "./pages/Contact";
 import Payment from "./pages/Payment";
 import Information from "./pages/Information";
 import NotificationPopup from "./components/NotificationPopup";
+import RefundPolicy from "./pages/policies/RefundPolicy";
+import PrivacyPolicy from "./pages/policies/PrivacyPolicy";
+import TermsConditions from "./pages/policies/TermsConditions";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -48,6 +51,9 @@ export default function App() {
                             <Route path="/payment" element={<Payment />} />
                             <Route path="/information" element={<Information />} />
                             <Route path="/notice" element={<Notice />} />
+                            <Route path="/refund-policy" element={<RefundPolicy />} />
+                            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                            <Route path="/terms-and-conditions" element={<TermsConditions />} />
                         </Routes>
                     </main>
 

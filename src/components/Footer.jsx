@@ -2,14 +2,23 @@ export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-slate-50 border-t border-slate-200 py-2 px-3 sm:px-4 mt-auto">
-            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-1 text-[11px] sm:text-xs text-slate-500 tracking-tight text-center md:text-left">
+        <footer className="bg-slate-50 border-t border-slate-200 py-3 px-3 sm:px-4 mt-auto">
+            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-slate-500 tracking-tight text-center md:text-left">
 
                 {/* Copyright Section */}
                 <div className="leading-snug">
                     © {currentYear} Muhiyaddeen Jummah Masjid, Koledanda, Weligama.
-                    <br className="sm:hidden" />
+                    <br className="sm:hidden"/>
                     <span className="whitespace-nowrap"> All Rights Reserved.</span>
+                </div>
+
+                {/* Policy Links - Now Centered and Slimmer */}
+                <div className="flex gap-2 items-center opacity-80">
+                    <a href="/privacy-policy" className="hover:text-slate-800">Privacy Policy</a>
+                    <span className="text-slate-300">|</span>
+                    <a href="/terms-and-conditions" className="hover:text-slate-800">Terms</a>
+                    <span className="text-slate-300">|</span>
+                    <a href="/refund-policy" className="hover:text-slate-800">Refund Policy</a>
                 </div>
 
                 {/* Developer Section */}
@@ -24,7 +33,6 @@ export default function Footer() {
                         Mohamed Shazeen
                     </a>
                 </div>
-
             </div>
         </footer>
     );
