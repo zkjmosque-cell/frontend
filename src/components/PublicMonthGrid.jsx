@@ -64,6 +64,7 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
             if (window.payhere) {
                 window.payhere.onCompleted = function (orderId) {
                     console.log("Payment completed:", orderId);
+                    fetchData();
                     window.location.href = "/success";
                 };
 
@@ -72,7 +73,8 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
                 };
 
                 window.payhere.onError = function (error) {
-                    console.log("Error:", error);
+                    console.error("Payment Error:", error);
+                    alert("Payment failed. Please try again.");
                 };
 
                 clearInterval(interval);
@@ -80,7 +82,7 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
         }, 500);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [fetchData]); // ✅ ADD THIS
 
 
     useEffect(() => {
@@ -123,10 +125,10 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
     // HANDLE PAYMENT
     // ================================
     const handlePayment = async () => {
+        if (paying || selectedMonths.length === 0) return;
 
         console.log("TEST VERSION 2"); // 👈 ADD HERE
 
-        if (selectedMonths.length === 0) return;
 
 
         console.log("BASE URL:", API.defaults.baseURL);
@@ -136,7 +138,7 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
             setPaying(true);
 
             const res = await API.post(
-                "https://mjm-backend-buvj.onrender.com/api/payments/initiate",
+                `${process.env.VITE_API_URL}/payments/initiate`,
                 {
                     familyId,
                     months: selectedMonths,
@@ -147,7 +149,8 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
             const { paymentId, amount, merchantId, hash } = res.data;
 
             if (!window.payhere) {
-                alert("Payment system not loaded. Refresh page.");
+                alert("Payment system not ready. Please wait a moment and try again.");
+                setPaying(false);
                 return;
             }
 
@@ -156,7 +159,7 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
                 merchant_id: merchantId,
                 return_url: "https://mjmk.lk/success",
                 cancel_url: "https://mjmk.lk/payment",
-                notify_url: "https://mjm-backend-buvj.onrender.com/api/payments/notify",
+                notify_url: `${process.env.VITE_API_URL}/payments/notify`,
 
                 order_id: paymentId,
                 items: `Mosque Payment (${selectedMonths.join(",")})`,
@@ -172,11 +175,7 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
                 city: "Colombo",
                 country: "Sri Lanka",
 
-                custom_1: familyId,
-                custom_2: JSON.stringify({
-                    months: selectedMonths,
-                    year: selectedYear
-                })
+
             };
 
             window.payhere.startPayment(payment);
