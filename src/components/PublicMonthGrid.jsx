@@ -108,7 +108,7 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
     const safeAmount = Number(summary?.monthlyAmount) || 0;
 
     const toggleMonth = (month) => {
-        if (isPaid(month) || isFuture(month)) return;
+        if (isPaid(month)) return;
 
         setSelectedMonths(prev =>
             prev.includes(month)
