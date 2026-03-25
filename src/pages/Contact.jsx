@@ -143,86 +143,86 @@ export default function Contact() {
                     </motion.div>
                 </div>
 
-                <div
-                    className="bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-xl border border-slate-100 mb-10 sm:mb-14 lg:mb-20">
-                    <h3 className="text-xl sm:text-2xl font-black mb-8 text-slate-900 tracking-tight">
-                        Executive Committee
-                    </h3>
+{/*                <div*/}
+{/*                    className="bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-xl border border-slate-100 mb-10 sm:mb-14 lg:mb-20">*/}
+{/*                    <h3 className="text-xl sm:text-2xl font-black mb-8 text-slate-900 tracking-tight">*/}
+{/*                        Executive Committee*/}
+{/*                    </h3>*/}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {committeeMembers.map((member, index) => (
-                            <div
-                                key={index}
-                                className={`group relative rounded-2xl p-[1px] 
-        bg-gradient-to-r from-emerald-200 via-transparent to-emerald-200 
-        hover:from-emerald-400 hover:to-emerald-400 transition-all duration-500
-        
-        ${committeeMembers.length === 4 && index === 3
-                                    ? "sm:col-span-2 lg:col-span-1 lg:col-start-2"
-                                    : ""
-                                }`}
-                            >
-                                {/* Inner Card */}
+{/*                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">*/}
+{/*                        {committeeMembers.map((member, index) => (*/}
+{/*                            <div*/}
+{/*                                key={index}*/}
+{/*                                className={`group relative rounded-2xl p-[1px] */}
+{/*        bg-gradient-to-r from-emerald-200 via-transparent to-emerald-200 */}
+{/*        hover:from-emerald-400 hover:to-emerald-400 transition-all duration-500*/}
+{/*        */}
+{/*        ${committeeMembers.length === 4 && index === 3*/}
+{/*                                    ? "sm:col-span-2 lg:col-span-1 lg:col-start-2"*/}
+{/*                                    : ""*/}
+{/*                                }`}*/}
+{/*                            >*/}
+{/*                                /!* Inner Card *!/*/}
 
-                                <div className="relative rounded-2xl p-5 sm:p-6 h-full transition-all duration-300
-group-hover:shadow-2xl group-hover:-translate-y-1
-bg-gradient-to-br from-white via-emerald-50 to-emerald-100/40">
+{/*                                <div className="relative rounded-2xl p-5 sm:p-6 h-full transition-all duration-300*/}
+{/*group-hover:shadow-2xl group-hover:-translate-y-1*/}
+{/*bg-gradient-to-br from-white via-emerald-50 to-emerald-100/40">*/}
 
-                                    {/* Glow Effect */}
-                                    <div
-                                        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 bg-emerald-100/30 blur-xl"></div>
+{/*                                    /!* Glow Effect *!/*/}
+{/*                                    <div*/}
+{/*                                        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 bg-emerald-100/30 blur-xl"></div>*/}
 
-                                    {/* Content */}
-                                    <div className="relative z-10">
+{/*                                    /!* Content *!/*/}
+{/*                                    <div className="relative z-10">*/}
 
-                                        {/* Avatar + Name */}
-                                        <div className="flex items-center gap-4 mb-4">
-                                            <img
-                                                src={member.image || "/default-avatar.png"}
-                                                alt={member.name}
-                                                className="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-100 group-hover:ring-emerald-300 transition"
-                                            />
+{/*                                        /!* Avatar + Name *!/*/}
+{/*                                        <div className="flex items-center gap-4 mb-4">*/}
+{/*                                            <img*/}
+{/*                                                src={member.image || "/default-avatar.png"}*/}
+{/*                                                alt={member.name}*/}
+{/*                                                className="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-100 group-hover:ring-emerald-300 transition"*/}
+{/*                                            />*/}
 
-                                            <div>
-                                                <h4 className="text-base sm:text-lg font-bold text-slate-900">
-                                                    {member.name}
-                                                </h4>
-                                                <p className="text-emerald-600 text-xs sm:text-sm font-semibold">
-                                                    {member.role}
-                                                </p>
-                                            </div>
-                                        </div>
+{/*                                            <div>*/}
+{/*                                                <h4 className="text-base sm:text-lg font-bold text-slate-900">*/}
+{/*                                                    {member.name}*/}
+{/*                                                </h4>*/}
+{/*                                                <p className="text-emerald-600 text-xs sm:text-sm font-semibold">*/}
+{/*                                                    {member.role}*/}
+{/*                                                </p>*/}
+{/*                                            </div>*/}
+{/*                                        </div>*/}
 
-                                        {/* Contact */}
-                                        <div className="space-y-1 text-xs sm:text-sm text-slate-600">
-                                            <p>
-                                                📞{" "}
-                                                <a
-                                                    href={`https://wa.me/${member.phone}`}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="hover:text-emerald-600 font-medium break-all"
-                                                >
-                                                    {member.phone}
-                                                </a>
-                                            </p>
+{/*                                        /!* Contact *!/*/}
+{/*                                        <div className="space-y-1 text-xs sm:text-sm text-slate-600">*/}
+{/*                                            <p>*/}
+{/*                                                📞{" "}*/}
+{/*                                                <a*/}
+{/*                                                    href={`https://wa.me/${member.phone}`}*/}
+{/*                                                    target="_blank"*/}
+{/*                                                    rel="noopener noreferrer"*/}
+{/*                                                    className="hover:text-emerald-600 font-medium break-all"*/}
+{/*                                                >*/}
+{/*                                                    {member.phone}*/}
+{/*                                                </a>*/}
+{/*                                            </p>*/}
 
-                                            <p className="break-all">
-                                                ✉️{" "}
-                                                <a
-                                                    href={`mailto:${member.email}`}
-                                                    className="hover:text-emerald-600 font-medium"
-                                                >
-                                                    {member.email}
-                                                </a>
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+{/*                                            <p className="break-all">*/}
+{/*                                                ✉️{" "}*/}
+{/*                                                <a*/}
+{/*                                                    href={`mailto:${member.email}`}*/}
+{/*                                                    className="hover:text-emerald-600 font-medium"*/}
+{/*                                                >*/}
+{/*                                                    {member.email}*/}
+{/*                                                </a>*/}
+{/*                                            </p>*/}
+{/*                                        </div>*/}
+{/*                                    </div>*/}
+{/*                                </div>*/}
+{/*                            </div>*/}
+{/*                        ))}*/}
+{/*                    </div>*/}
+{/*                </div>*/}
 
                 {/* MAIN GRID */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
