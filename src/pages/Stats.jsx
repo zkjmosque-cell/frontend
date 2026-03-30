@@ -11,7 +11,7 @@ import {
 import Loader from "../components/Loader";
 
 /* ===========================
-   Generate Unique Colors
+   Generate Colors
 =========================== */
 const generateColors = (count) => {
     const colors = [];
@@ -40,100 +40,81 @@ function DonutCard({ title, data = [] }) {
         return () => window.removeEventListener("resize", checkMobile);
     }, []);
 
-    const total = data.reduce((sum, item) => sum + item.count, 0);
+    /* 🔥 SORT DATA */
+    const sortedData = [...data].sort((a, b) => b.count - a.count);
 
-    const formattedData = data.map(item => ({
+    /* 🔥 CHART DATA (Top 5 + Others) */
+    const chartData = sortedData.slice(0, 5);
+    const others = sortedData.slice(5);
+
+    if (others.length > 0) {
+        const othersTotal = others.reduce((sum, item) => sum + item.count, 0);
+        chartData.push({ _id: "Others", count: othersTotal });
+    }
+
+    /* 🔥 LIST DATA (ALL categories) */
+    const listData = sortedData;
+
+    const total = sortedData.reduce((sum, item) => sum + item.count, 0);
+
+    const formattedChartData = chartData.map(item => ({
         name: item._id || "N/A",
         value: item.count
     }));
 
-    const chartColors = generateColors(formattedData.length);
+    const chartColors = generateColors(formattedChartData.length);
 
     return (
         <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-lg space-y-4">
 
-            <h2 className="text-lg font-semibold text-center text-black">
+            <h2 className="text-lg font-bold text-center text-gray-800">
                 {title}
             </h2>
 
-            <div className="h-[320px] sm:h-[420px]">
+            {/* Chart */}
+            <div className="h-[300px] sm:h-[360px]">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                         <Pie
-                            data={formattedData}
+                            data={formattedChartData}
                             cx="50%"
                             cy="50%"
                             innerRadius={isMobile ? 40 : 50}
-                            outerRadius={isMobile ? 90 : 120}
+                            outerRadius={isMobile ? 80 : 110}
                             dataKey="value"
-                            labelLine={!isMobile}
-                            label={isMobile ? false : ({value, cx, cy, midAngle, outerRadius}) => {
-
-                                const RADIAN = Math.PI / 180;
-                                const radius = outerRadius + 25;
-
-                                const x = cx + radius * Math.cos(-midAngle * RADIAN);
-                                const y = cy + radius * Math.sin(-midAngle * RADIAN);
-
-                                const percent = (value / total) * 100;
-
-                                const displayValue =
-                                    percent < 1
-                                        ? percent.toFixed(1) + "%"
-                                        : percent.toFixed(0) + "%";
-
-                                return (
-                                    <text
-                                        x={x}
-                                        y={y}
-                                        fill="#333"
-                                        textAnchor={x > cx ? "start" : "end"}
-                                        dominantBaseline="central"
-                                        fontSize={12}
-                                        fontWeight="600"
-                                    >
-                                        {displayValue}
-                                    </text>
-                                );
-                            }}
+                            labelLine={false}
                         >
-                            {formattedData.map((entry, index) => (
-                                <Cell key={index} fill={chartColors[index]}/>
+                            {formattedChartData.map((entry, index) => (
+                                <Cell key={index} fill={chartColors[index]} />
                             ))}
                         </Pie>
 
-                        <Tooltip/>
+                        <Tooltip />
 
-                        <Legend
-                            verticalAlign="bottom"
-                            align="center"
-                            layout="horizontal"
-                            wrapperStyle={{
-                                fontSize: 12,
-                                marginTop: 20
-                            }}
-                        />
+                        {formattedChartData.length <= 6 && <Legend />}
                     </PieChart>
                 </ResponsiveContainer>
             </div>
 
-            {/* List Section */}
-            <div className="space-y-1 pt-2">
+            {/* List (ALL categories, NO scroll, responsive grid) */}
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
 
-                {formattedData.map((item, index) => {
+                {listData.map((item, index) => {
 
-                    const percent = ((item.value / total) * 100).toFixed(1);
+                    const percent = ((item.count / total) * 100).toFixed(1);
 
                     return (
                         <div
                             key={index}
-                            className="flex justify-between text-sm py-2 px-2 rounded-lg hover:bg-gray-200 transition duration-200"
+                            className="flex justify-between text-sm py-2 px-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition"
                         >
-                            <span>{item.name}</span>
+                            <span className="truncate">
+                                {item._id || "N/A"}
+                            </span>
 
                             <span className="font-semibold">
-                                {item.value}
-                                <span className="text-gray-500 ml-1 sm:hidden">
+                                {item.count}
+                                <span className="text-gray-500 ml-1">
                                     ({percent}%)
                                 </span>
                             </span>
@@ -141,7 +122,8 @@ function DonutCard({ title, data = [] }) {
                     );
                 })}
 
-                <div className="flex justify-between font-bold pt-2">
+                {/* Total Row */}
+                <div className="col-span-1 sm:col-span-2 flex justify-between font-bold pt-2 border-t mt-2">
                     <span>Total</span>
                     <span>{total}</span>
                 </div>
@@ -159,14 +141,14 @@ export default function Stats() {
 
     const [stats, setStats] = useState(null);
 
-    const handlePrint = () => {
-        window.print();
-    };
-
     useEffect(() => {
         const fetchStats = async () => {
-            const res = await API.get("/families/public/stats");
-            setStats(res.data);
+            try {
+                const res = await API.get("/families/public/stats");
+                setStats(res.data);
+            } catch (err) {
+                console.error("Stats error:", err);
+            }
         };
         fetchStats();
     }, []);
@@ -182,69 +164,28 @@ export default function Stats() {
     return (
         <div className="min-h-screen bg-gray-100 p-6 space-y-8">
 
-            {/* PRINT STYLES */}
-            <style>
-                {`
-                @media print {
+            <h1 className="text-3xl font-bold text-center">
+                Complete Population Statistics
+            </h1>
 
-                    body * {
-                        visibility: hidden;
-                    }
-
-                    .print-area, .print-area * {
-                        visibility: visible;
-                    }
-
-                    .print-area {
-                        position: absolute;
-                        left: 0;
-                        top: 0;
-                        width: 100%;
-                    }
-
-                    .no-print {
-                        display: none !important;
-                    }
-
-                    .shadow-lg {
-                        box-shadow: none !important;
-                    }
-
-                    .bg-gray-100 {
-                        background: white !important;
-                    }
-                }
-                `}
-            </style>
-
-            <div className="print-area space-y-8">
-
-                <h1 className="text-3xl font-bold text-center">
-                    Complete Population Statistics
-                </h1>
-
-                <div className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-400 p-6 rounded-2xl  shadow text-center">
-
-
-                    <div className="text-lg">Total People</div>
-                    <div className="text-3xl font-bold">
-                        {stats.totalPeople}
-                    </div>
+            {/* Total */}
+            <div className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-400 p-6 rounded-2xl shadow text-center">
+                <div className="text-lg">Total People</div>
+                <div className="text-3xl font-bold">
+                    {stats.totalPeople}
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-                    <DonutCard title="Gender" data={stats.gender} />
-                    <DonutCard title="Occupation" data={stats.occupation} />
-                    <DonutCard title="Education Level" data={stats.education} />
-                    <DonutCard title="Marital Status" data={stats.marital} />
-                    <DonutCard title="Disability" data={stats.disability} />
-
-                </div>
-
             </div>
 
+            {/* Charts */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
+                <DonutCard title="Gender" data={stats.gender} />
+                <DonutCard title="Occupation" data={stats.occupation} />
+                <DonutCard title="Education Level" data={stats.education} />
+                <DonutCard title="Marital Status" data={stats.marital} />
+                <DonutCard title="Disability" data={stats.disability} />
+
+            </div>
 
         </div>
     );
