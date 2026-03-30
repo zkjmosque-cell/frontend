@@ -15,13 +15,15 @@ export default function Navbar() {
 
     const navItems = [
         { name: "Home", path: "/" },
-        { name: "About", path: "/about" },
-        { name: "Our History", path: "/history" },
         { name: "Statics", path: "/stats" },
-        { name: "Payments", path: "/payment" },
-        { name: "Contact", path: "/contact" },
+      //  { name: "Our History", path: "/history" },
         { name: "Events", path: "/information" },
         { name: "Notice", path: "/notice" },
+        { name: "Contact", path: "/contact" },
+        { name: "About Us", path: "/about" },
+
+
+
     ];
 
     return (
