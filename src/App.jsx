@@ -8,6 +8,8 @@ import NotificationPopup from "./components/NotificationPopup";
 import RefundPolicy from "./pages/policies/RefundPolicy";
 import PrivacyPolicy from "./pages/policies/PrivacyPolicy";
 import TermsConditions from "./pages/policies/TermsConditions";
+import History from "./pages/History";
+import Stats from "./pages/Stats";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -48,6 +50,8 @@ export default function App() {
                             <Route path="/" element={<Home />} />
                             <Route path="/about" element={<About />} />
                             <Route path="/contact" element={<Contact />} />
+                            <Route path="/history" element={<History />} />
+                            <Route path="/stats" element={<Stats />} />
                             <Route path="/payment" element={<Payment />} />
                             <Route path="/information" element={<Information />} />
                             <Route path="/notice" element={<Notice />} />

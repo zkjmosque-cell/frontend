@@ -13,17 +13,17 @@ export default function Footer() {
                 </div>
 
                 {/* Policy Links - Now Centered and Slimmer */}
-                <div className="flex gap-2 items-center opacity-80">
-                    <a href="/privacy-policy" className="hover:text-slate-800">Privacy Policy</a>
-                    <span className="text-slate-300">|</span>
-                    <a href="/terms-and-conditions" className="hover:text-slate-800">Terms</a>
-                    <span className="text-slate-300">|</span>
-                    <a href="/refund-policy" className="hover:text-slate-800">Refund Policy</a>
-                </div>
+                {/*<div className="flex gap-2 items-center opacity-80">*/}
+                {/*    <a href="/privacy-policy" className="hover:text-slate-800">Privacy Policy</a>*/}
+                {/*    <span className="text-slate-300">|</span>*/}
+                {/*    <a href="/terms-and-conditions" className="hover:text-slate-800">Terms</a>*/}
+                {/*    <span className="text-slate-300">|</span>*/}
+                {/*    <a href="/refund-policy" className="hover:text-slate-800">Refund Policy</a>*/}
+                {/*</div>*/}
 
                 {/* Developer Section */}
                 <div className="flex items-center gap-1">
-                    <span>Developed by</span>
+                    <span>Designed & Developed by</span>
                     <a
                         href="https://www.linkedin.com/in/mohamed-shazeen-9806/"
                         target="_blank"

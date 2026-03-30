@@ -16,6 +16,8 @@ export default function Navbar() {
     const navItems = [
         { name: "Home", path: "/" },
         { name: "About", path: "/about" },
+        { name: "Our History", path: "/history" },
+        { name: "Statics", path: "/stats" },
         { name: "Payments", path: "/payment" },
         { name: "Contact", path: "/contact" },
         { name: "Events", path: "/information" },
@@ -30,7 +32,7 @@ export default function Navbar() {
     ${scrolled ? "px-4 ${scrolled ? \"h-12\" : \"h-14 md:h-16\"}" : "px-6 md:px-8 h-14 md:h-16"}
     rounded-2xl border
     ${scrolled
-                ? "w-full max-w-4xl bg-white/90 backdrop-blur-md border-gray-200 shadow-lg"
+                ? "w-full max-w-7xl bg-white/90 backdrop-blur-md border-gray-200 shadow-lg"
                 : "w-full max-w-7xl bg-white border-gray-100 shadow-sm"
             }
 `}>
