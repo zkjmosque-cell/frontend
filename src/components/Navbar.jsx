@@ -20,7 +20,7 @@ export default function Navbar() {
 
         { name: "Events", path: "/information" },
         { name: "Notice", path: "/notice" },
-        { name: "Payments", path: "/payment" },
+       // { name: "Payments", path: "/payment" },
         { name: "Contact", path: "/contact" },
         { name: "About Us", path: "/about" },
 
