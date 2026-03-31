@@ -197,118 +197,118 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
 
 
 
-            {/*/!* SUMMARY *!/*/}
-            {/*{summary && (*/}
-            {/*    <div*/}
-            {/*        className="bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 p-6 rounded-[2rem] shadow-sm">*/}
-            {/*        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">*/}
-            {/*            <div>*/}
-            {/*                <h3 className="text-red-800 font-bold text-lg">Outstanding Balance</h3>*/}
-            {/*                <p className="text-red-600/70 text-xs uppercase tracking-wider">*/}
-            {/*                    Total arrears across all years*/}
-            {/*                </p>*/}
-            {/*            </div>*/}
+            {/* SUMMARY */}
+            {summary && (
+                <div
+                    className="bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 p-6 rounded-[2rem] shadow-sm">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 className="text-red-800 font-bold text-lg">Outstanding Balance</h3>
+                            <p className="text-red-600/70 text-xs uppercase tracking-wider">
+                                Total arrears across all years
+                            </p>
+                        </div>
 
-            {/*            <p className="text-3xl font-black text-red-600">*/}
-            {/*                Rs. {summary.totalArrearsAllYears?.toLocaleString() || 0}*/}
-            {/*            </p>*/}
-            {/*        </div>*/}
+                        <p className="text-3xl font-black text-red-600">
+                            Rs. {summary.totalArrearsAllYears?.toLocaleString() || 0}
+                        </p>
+                    </div>
 
-            {/*        <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-red-200/50 text-sm">*/}
-            {/*            <div>*/}
-            {/*                <p className="text-red-800/60">Unpaid Months</p>*/}
-            {/*                <p className="text-red-900 font-bold text-lg">*/}
-            {/*                    {summary.totalUnpaidMonthsAllYears || 0}*/}
-            {/*                </p>*/}
-            {/*            </div>*/}
+                    <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-red-200/50 text-sm">
+                        <div>
+                            <p className="text-red-800/60">Unpaid Months</p>
+                            <p className="text-red-900 font-bold text-lg">
+                                {summary.totalUnpaidMonthsAllYears || 0}
+                            </p>
+                        </div>
 
-            {/*            <div>*/}
-            {/*                <p className="text-red-800/60">Last Payment</p>*/}
-            {/*                <p className="text-red-900 font-bold text-lg">*/}
-            {/*                    {summary?.lastPaidMonth*/}
-            {/*                        ? `${months[summary.lastPaidMonth - 1]} ${summary.lastPaidYear}`*/}
-            {/*                        : "None"}*/}
-            {/*                </p>*/}
-            {/*            </div>*/}
-            {/*        </div>*/}
-            {/*    </div>*/}
-            {/*)}*/}
+                        <div>
+                            <p className="text-red-800/60">Last Payment</p>
+                            <p className="text-red-900 font-bold text-lg">
+                                {summary?.lastPaidMonth
+                                    ? `${months[summary.lastPaidMonth - 1]} ${summary.lastPaidYear}`
+                                    : "None"}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            )}
 
-            {/*/!* YEAR SELECT *!/*/}
-            {/*<div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl">*/}
-            {/*    <h2 className="font-extrabold text-slate-700">*/}
-            {/*        Year {selectedYear}*/}
-            {/*    </h2>*/}
+            {/* YEAR SELECT */}
+            <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl">
+                <h2 className="font-extrabold text-slate-700">
+                    Year {selectedYear}
+                </h2>
 
-            {/*    <select*/}
-            {/*        value={selectedYear}*/}
-            {/*        onChange={(e) => setSelectedYear(Number(e.target.value))}*/}
-            {/*        className="bg-white ring-1 ring-slate-200 px-4 py-2 rounded-xl font-bold text-emerald-700"*/}
-            {/*    >*/}
-            {/*        {[...Array(7)].map((_, i) => {*/}
-            {/*            const y = currentYear - 5 + i;*/}
-            {/*            return <option key={y} value={y}>{y}</option>;*/}
-            {/*        })}*/}
-            {/*    </select>*/}
-            {/*</div>*/}
+                <select
+                    value={selectedYear}
+                    onChange={(e) => setSelectedYear(Number(e.target.value))}
+                    className="bg-white ring-1 ring-slate-200 px-4 py-2 rounded-xl font-bold text-emerald-700"
+                >
+                    {[...Array(7)].map((_, i) => {
+                        const y = currentYear - 5 + i;
+                        return <option key={y} value={y}>{y}</option>;
+                    })}
+                </select>
+            </div>
 
-            {/*/!* MONTH GRID *!/*/}
-            {/*<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">*/}
-            {/*    {months.map((m, i) => {*/}
-            {/*        const monthNumber = i + 1;*/}
-            {/*        const paid = isPaid(monthNumber);*/}
-            {/*        const selected = selectedMonths.includes(monthNumber);*/}
-            {/*        const future = isFuture(monthNumber);*/}
+            {/* MONTH GRID */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {months.map((m, i) => {
+                    const monthNumber = i + 1;
+                    const paid = isPaid(monthNumber);
+                    const selected = selectedMonths.includes(monthNumber);
+                    const future = isFuture(monthNumber);
 
-            {/*        return (*/}
-            {/*            <button*/}
-            {/*                key={m}*/}
-            {/*                onClick={() => toggleMonth(monthNumber)}*/}
-            {/*                className={`p-5 rounded-2xl text-center transition*/}
-            {/*                    ${paid*/}
-            {/*                    ? "bg-emerald-500 text-white"*/}
-            {/*                    : selected*/}
-            {/*                        ? "bg-emerald-600 text-white scale-105"*/}
-            {/*                        : future*/}
-            {/*                            ? "bg-blue-50 border border-blue-200 text-blue-600 hover:bg-blue-100"*/}
-            {/*                            : "bg-white border hover:bg-emerald-50"}*/}
-            {/*                `}*/}
-            {/*            >*/}
-            {/*                <div className="font-bold uppercase">{m}</div>*/}
-            {/*                {paid && <div className="text-xs mt-1">Paid ✔</div>}*/}
-            {/*                {selected && <div className="text-xs mt-1">Selected</div>}*/}
-            {/*                {future && <div className="text-xs mt-1">Future</div>}*/}
-            {/*            </button>*/}
-            {/*        );*/}
-            {/*    })}*/}
-            {/*</div>*/}
+                    return (
+                        <button
+                            key={m}
+                            onClick={() => toggleMonth(monthNumber)}
+                            className={`p-5 rounded-2xl text-center transition
+                                ${paid
+                                ? "bg-emerald-500 text-white"
+                                : selected
+                                    ? "bg-emerald-600 text-white scale-105"
+                                    : future
+                                        ? "bg-blue-50 border border-blue-200 text-blue-600 hover:bg-blue-100"
+                                        : "bg-white border hover:bg-emerald-50"}
+                            `}
+                        >
+                            <div className="font-bold uppercase">{m}</div>
+                            {paid && <div className="text-xs mt-1">Paid ✔</div>}
+                            {selected && <div className="text-xs mt-1">Selected</div>}
+                            {future && <div className="text-xs mt-1">Future</div>}
+                        </button>
+                    );
+                })}
+            </div>
 
-            {/*/!* FOOTER *!/*/}
-            {/*<div*/}
-            {/*    className="bg-slate-900 rounded-[2rem] p-4 sm:p-6 text-white flex flex-col sm:flex-row justify-between items-center gap-4">*/}
+            {/* FOOTER */}
+            <div
+                className="bg-slate-900 rounded-[2rem] p-4 sm:p-6 text-white flex flex-col sm:flex-row justify-between items-center gap-4">
 
-            {/*    /!* LEFT (PRICE) *!/*/}
-            {/*    <div className="text-center sm:text-left">*/}
-            {/*        <p className="text-[10px] sm:text-xs text-slate-400">*/}
-            {/*            {selectedMonths.length} Months*/}
-            {/*        </p>*/}
+                {/* LEFT (PRICE) */}
+                <div className="text-center sm:text-left">
+                    <p className="text-[10px] sm:text-xs text-slate-400">
+                        {selectedMonths.length} Months
+                    </p>
 
-            {/*        <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-emerald-400 leading-tight">*/}
-            {/*            <span className="text-xs sm:text-sm mr-1">Rs.</span>*/}
-            {/*            {total.toLocaleString()}*/}
-            {/*        </p>*/}
-            {/*    </div>*/}
+                    <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-emerald-400 leading-tight">
+                        <span className="text-xs sm:text-sm mr-1">Rs.</span>
+                        {total.toLocaleString()}
+                    </p>
+                </div>
 
-            {/*    /!* BUTTON *!/*/}
-            {/*    <button*/}
-            {/*        onClick={handlePayment}*/}
-            {/*        disabled={selectedMonths.length === 0 || paying}*/}
-            {/*        className="w-full sm:w-auto bg-emerald-500 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-sm sm:text-base md:text-lg disabled:bg-slate-600 transition-all hover:scale-105 active:scale-95"*/}
-            {/*    >*/}
-            {/*        {paying ? "Processing..." : "Confirm & Pay"}*/}
-            {/*    </button>*/}
+                {/* BUTTON */}
+                <button
+                    onClick={handlePayment}
+                    disabled={selectedMonths.length === 0 || paying}
+                    className="w-full sm:w-auto bg-emerald-500 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-sm sm:text-base md:text-lg disabled:bg-slate-600 transition-all hover:scale-105 active:scale-95"
+                >
+                    {paying ? "Processing..." : "Confirm & Pay"}
+                </button>
 
-            {/*</div>*/}
+            </div>
         </div>
     );
 
