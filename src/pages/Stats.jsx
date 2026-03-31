@@ -40,24 +40,13 @@ function DonutCard({ title, data = [] }) {
         return () => window.removeEventListener("resize", checkMobile);
     }, []);
 
-    /* 🔥 SORT DATA */
+    /* SORT DATA */
     const sortedData = [...data].sort((a, b) => b.count - a.count);
-
-    /* 🔥 CHART DATA (Top 5 + Others) */
-    const chartData = sortedData.slice(0, 5);
-    const others = sortedData.slice(5);
-
-    if (others.length > 0) {
-        const othersTotal = others.reduce((sum, item) => sum + item.count, 0);
-        chartData.push({ _id: "Others", count: othersTotal });
-    }
-
-    /* 🔥 LIST DATA (ALL categories) */
-    const listData = sortedData;
 
     const total = sortedData.reduce((sum, item) => sum + item.count, 0);
 
-    const formattedChartData = chartData.map(item => ({
+    /* ALL categories in chart */
+    const formattedChartData = sortedData.map(item => ({
         name: item._id || "N/A",
         value: item.count
     }));
@@ -65,22 +54,22 @@ function DonutCard({ title, data = [] }) {
     const chartColors = generateColors(formattedChartData.length);
 
     return (
-        <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-lg space-y-4">
+        <div className="bg-white p-5 rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 space-y-4">
 
             <h2 className="text-lg font-bold text-center text-gray-800">
                 {title}
             </h2>
 
             {/* Chart */}
-            <div className="h-[300px] sm:h-[360px]">
+            <div className="h-[320px] sm:h-[360px]">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                         <Pie
                             data={formattedChartData}
                             cx="50%"
                             cy="50%"
-                            innerRadius={isMobile ? 40 : 50}
-                            outerRadius={isMobile ? 80 : 110}
+                            innerRadius={isMobile ? 45 : 60}
+                            outerRadius={isMobile ? 85 : 120}
                             dataKey="value"
                             labelLine={false}
                         >
@@ -91,27 +80,37 @@ function DonutCard({ title, data = [] }) {
 
                         <Tooltip />
 
-                        {formattedChartData.length <= 6 && <Legend />}
+                        {/* Legend removed */}
                     </PieChart>
                 </ResponsiveContainer>
             </div>
 
-            {/* List (ALL categories, NO scroll, responsive grid) */}
+            {/* ALL categories list */}
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
 
-                {listData.map((item, index) => {
+                {sortedData.map((item, index) => {
 
                     const percent = ((item.count / total) * 100).toFixed(1);
 
                     return (
                         <div
                             key={index}
-                            className="flex justify-between text-sm py-2 px-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition"
+                            className="flex items-center justify-between text-sm py-2 px-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition"
                         >
-                            <span className="truncate">
-                                {item._id || "N/A"}
-                            </span>
+                            {/* Left */}
+                            <div className="flex items-center gap-2 min-w-0">
 
+                                <span
+                                    className="w-3 h-3 rounded-full"
+                                    style={{ backgroundColor: chartColors[index] }}
+                                />
+
+                                <span className="truncate">
+                                    {item._id || "N/A"}
+                                </span>
+                            </div>
+
+                            {/* Right */}
                             <span className="font-semibold">
                                 {item.count}
                                 <span className="text-gray-500 ml-1">
@@ -122,7 +121,7 @@ function DonutCard({ title, data = [] }) {
                     );
                 })}
 
-                {/* Total Row */}
+                {/* Total */}
                 <div className="col-span-1 sm:col-span-2 flex justify-between font-bold pt-2 border-t mt-2">
                     <span>Total</span>
                     <span>{total}</span>
