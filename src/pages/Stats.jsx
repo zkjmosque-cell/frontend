@@ -168,7 +168,8 @@ export default function Stats() {
             </h1>
 
             {/* Total */}
-            <div className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-400 p-6 rounded-2xl shadow text-center">
+            <div
+                className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-400 p-6 rounded-2xl shadow text-center text-black">
                 <div className="text-lg">Total People</div>
                 <div className="text-3xl font-bold">
                     {stats.totalPeople}
@@ -178,11 +179,11 @@ export default function Stats() {
             {/* Charts */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-                <DonutCard title="Gender" data={stats.gender} />
-                <DonutCard title="Occupation" data={stats.occupation} />
-                <DonutCard title="Education Level" data={stats.education} />
-                <DonutCard title="Marital Status" data={stats.marital} />
-                <DonutCard title="Disability" data={stats.disability} />
+                <DonutCard title="Gender" data={stats.gender}/>
+                <DonutCard title="Occupation" data={stats.occupation}/>
+                <DonutCard title="Education Level" data={stats.education}/>
+                <DonutCard title="Marital Status" data={stats.marital}/>
+                <DonutCard title="Disability" data={stats.disability}/>
 
             </div>
 
