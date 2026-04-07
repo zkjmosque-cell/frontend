@@ -154,14 +154,14 @@ export default function Stats() {
 
     if (!stats) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
-                <Loader />
+            <div className="min-h-screen bg-white flex items-center justify-center">
+                <Loader/>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-gray-100 p-6 space-y-8">
+        <div className="min-h-screen bg-white p-6 space-y-8">
 
             <h1 className="text-3xl font-bold text-center">
                 Complete Population Statistics

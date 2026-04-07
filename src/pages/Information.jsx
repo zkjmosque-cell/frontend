@@ -10,7 +10,21 @@ import {
     Layers,
 } from "lucide-react";
 
-const BASE_URL = "https://mjm-backend-buvj.onrender.com";
+// --- NEW LOADER COMPONENT ---
+function Loader() {
+    return (
+        <div className="flex flex-col items-center justify-center py-20 gap-4">
+            <div className="flex space-x-2">
+                <div className="w-3 h-3 bg-emerald-500 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                <div className="w-3 h-3 bg-emerald-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                <div className="w-3 h-3 bg-emerald-500 rounded-full animate-bounce"></div>
+            </div>
+            <p className="text-emerald-600 font-medium animate-pulse">
+                Loading Events...
+            </p>
+        </div>
+    );
+}
 
 export default function Information() {
     const [posts, setPosts] = useState([]);
@@ -63,8 +77,9 @@ export default function Information() {
                     </h1>
                 </div>
 
+                {/* REPLACED PLAIN TEXT WITH LOADER COMPONENT */}
                 {loading ? (
-                    <p className="text-center text-gray-500">Loading...</p>
+                    <Loader />
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
                         {posts.map((post, index) => (
@@ -92,7 +107,7 @@ export default function Information() {
                     >
                         <button
                             onClick={() => setSelectedIndex(null)}
-                            className="absolute top-4 right-4 z-[120] p-2 bg-white/10 text-white rounded-full"
+                            className="absolute top-4 right-4 z-[120] p-2 bg-white/10 text-white rounded-full hover:bg-white/20 transition"
                         >
                             <X size={20} />
                         </button>
@@ -106,6 +121,7 @@ export default function Information() {
                                     <img
                                         src={postImages[currentImgIndex]}
                                         className="w-full h-full object-contain"
+                                        alt="Post content"
                                     />
                                 ) : (
                                     <p className="text-white opacity-50">No Image</p>
@@ -119,7 +135,7 @@ export default function Information() {
                                                     (prev - 1 + postImages.length) % postImages.length
                                                 )
                                             }
-                                            className="absolute left-2 sm:left-4 bg-black/50 text-white p-2 rounded-full"
+                                            className="absolute left-2 sm:left-4 bg-black/50 text-white p-2 rounded-full hover:bg-emerald-600 transition"
                                         >
                                             <ChevronLeft size={22} />
                                         </button>
@@ -130,7 +146,7 @@ export default function Information() {
                                                     (prev + 1) % postImages.length
                                                 )
                                             }
-                                            className="absolute right-2 sm:right-4 bg-black/50 text-white p-2 rounded-full"
+                                            className="absolute right-2 sm:right-4 bg-black/50 text-white p-2 rounded-full hover:bg-emerald-600 transition"
                                         >
                                             <ChevronRight size={22} />
                                         </button>
@@ -154,10 +170,10 @@ export default function Information() {
                                 </p>
 
                                 <div className="flex gap-3 mt-6 sm:mt-10">
-                                    <button onClick={prevPost} className="btn">
+                                    <button onClick={prevPost} className="p-2 border border-gray-200 rounded-lg hover:bg-emerald-50 transition">
                                         <ChevronLeft/>
                                     </button>
-                                    <button onClick={nextPost} className="btn">
+                                    <button onClick={nextPost} className="p-2 border border-gray-200 rounded-lg hover:bg-emerald-50 transition">
                                         <ChevronRight/>
                                     </button>
                                 </div>
@@ -193,22 +209,20 @@ function AnnouncementCard({ post, onReadMore }) {
     }, [images]);
 
     return (
-        <div className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow hover:shadow-xl transition">
+        <div className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow hover:shadow-xl transition-all duration-300 border border-gray-100">
 
             {/* IMAGE SLIDER */}
             <div className="h-48 sm:h-56 lg:h-60 bg-gray-100 relative overflow-hidden">
 
                 {images.length > 0 ? (
-                    <AnimatePresence>
+                    <AnimatePresence mode="wait">
                         <motion.img
                             key={currentIndex}
-                            src={images[currentIndex]}   // ✅ FIXED
+                            src={images[currentIndex]}
                             className="absolute w-full h-full object-cover"
-
                             initial={{ x: 100, opacity: 0 }}
                             animate={{ x: 0, opacity: 1 }}
                             exit={{ x: -100, opacity: 0 }}
-
                             transition={{ duration: 0.5, ease: "easeInOut" }}
                         />
                     </AnimatePresence>
@@ -219,16 +233,16 @@ function AnnouncementCard({ post, onReadMore }) {
                 )}
 
                 {images.length > 1 && (
-                    <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs flex gap-1">
+                    <div className="absolute top-2 right-2 bg-emerald-600/90 text-white px-2 py-1 rounded-md text-xs flex gap-1 font-bold">
                         <Layers size={12} /> {images.length}
                     </div>
                 )}
 
                 <button
                     onClick={onReadMore}
-                    className="absolute inset-0 flex items-center justify-center bg-black/0 hover:bg-black/40 transition"
+                    className="absolute inset-0 flex items-center justify-center bg-black/0 hover:bg-black/30 transition group"
                 >
-                    <Maximize2 className="text-white opacity-0 hover:opacity-100" />
+                    <Maximize2 className="text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                 </button>
             </div>
 
@@ -238,9 +252,10 @@ function AnnouncementCard({ post, onReadMore }) {
                     {post.title}
                 </h3>
 
+                {/* UPDATED TO EMERALD */}
                 <button
                     onClick={onReadMore}
-                    className="text-green-600 text-sm flex items-center gap-1"
+                    className="text-emerald-600 font-semibold text-sm flex items-center gap-1 hover:text-emerald-700 transition"
                 >
                     View More <ChevronRight size={14}/>
                 </button>

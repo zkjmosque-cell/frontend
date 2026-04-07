@@ -3,11 +3,15 @@ export default function Loader() {
         <div className="flex justify-center items-center h-64">
             <div className="flex flex-col items-center gap-4">
 
-                {/* Spinner */}
-                <div className="w-12 h-12 border-4 border-gray-400 border-t-blue-600 rounded-full animate-spin"></div>
+                {/* Running Dots Container */}
+                <div className="flex space-x-2">
+                    <div className="w-3 h-3 bg-emerald-500 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                    <div className="w-3 h-3 bg-emerald-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                    <div className="w-3 h-3 bg-emerald-500 rounded-full animate-bounce"></div>
+                </div>
 
                 {/* Text */}
-                <p className="text-gray-700 font-medium">
+                <p className="text-emerald-600 font-medium animate-pulse">
                     Loading...
                 </p>
             </div>

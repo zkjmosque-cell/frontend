@@ -4,6 +4,22 @@ import { ChevronRight, X, Calendar, Inbox } from "lucide-react";
 import NoticeAdBar from "../components/NoticeAdBar";
 import API from "../services/api";
 
+// --- NEW LOADER COMPONENT ---
+function Loader() {
+    return (
+        <div className="flex flex-col items-center justify-center py-32 gap-4">
+            <div className="flex space-x-2">
+                <div className="w-3 h-3 bg-emerald-500 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                <div className="w-3 h-3 bg-emerald-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                <div className="w-3 h-3 bg-emerald-500 rounded-full animate-bounce"></div>
+            </div>
+            <p className="text-emerald-600 font-medium animate-pulse">
+                Loading Notices...
+            </p>
+        </div>
+    );
+}
+
 export default function Notice() {
     const [notices, setNotices] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -51,7 +67,7 @@ export default function Notice() {
 
                 {/* CONTENT */}
                 {loading ? (
-                    <p className="text-center">Loading...</p>
+                    <Loader />
                 ) : notices.length === 0 ? (
                     <div className="text-center py-32">
                         <Inbox className="mx-auto text-gray-300 mb-4" size={48} />
@@ -63,7 +79,6 @@ export default function Notice() {
                             <NoticeCard
                                 key={notice._id}
                                 notice={notice}
-                                // Pass whether this specific ID exists in our "read" Set
                                 isRead={readNoticeIds.has(notice._id)}
                                 onReadMore={() => handleOpenNotice(index, notice._id)}
                             />
@@ -123,21 +138,14 @@ export default function Notice() {
 function NoticeCard({ notice, onReadMore, isRead }) {
     return (
         <div className="relative rounded-2xl p-[1px] bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-
-            {/* Inner Card */}
             <div className="bg-gradient-to-br from-[#f0fdf4] to-[#d1fae5] rounded-2xl p-4 md:p-5 h-full flex flex-col">
-
-                {/* The Title:
-                    If isRead is true, it becomes 'text-black'.
-                    Otherwise, it stays 'text-slate-600' (or your preferred 'unread' color).
-                */}
                 <h3 className={`font-bold text-base md:text-lg mb-2 transition-colors duration-300 ${
                     isRead ? "text-black" : "text-slate-600"
                 }`}>
                     {notice.title}
                 </h3>
 
-                <p className="text-xs text-emerald-700 mb-2">
+                <p className="text-xs text-emerald-700 mb-2 font-medium">
                     {new Date(notice.createdAt).toDateString()}
                 </p>
 
@@ -147,9 +155,9 @@ function NoticeCard({ notice, onReadMore, isRead }) {
 
                 <button
                     onClick={onReadMore}
-                    className="mt-auto text-emerald-700 font-semibold text-sm flex items-center gap-1 hover:underline"
+                    className="mt-auto text-emerald-800 font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all"
                 >
-                    Read Full Notice →
+                    Read Full Notice <ChevronRight size={16} />
                 </button>
             </div>
         </div>
