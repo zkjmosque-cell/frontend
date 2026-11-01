@@ -1,8 +1,9 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Payment from "./pages/Payment";
+import PaymentStatus from "./pages/PaymentStatus";
 import Information from "./pages/Information";
 import NotificationPopup from "./components/NotificationPopup";
 import RefundPolicy from "./pages/policies/RefundPolicy";
@@ -10,12 +11,57 @@ import PrivacyPolicy from "./pages/policies/PrivacyPolicy";
 import TermsConditions from "./pages/policies/TermsConditions";
 import History from "./pages/History";
 import Stats from "./pages/Stats";
+import TVDisplay from "./pages/TVDisplay";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import BackToTop from "./components/BackToTop.jsx";
 import Notice from "./pages/Notice";
+
+function MainContent() {
+    const location = useLocation();
+    const isTV = location.pathname.startsWith("/tv") || location.pathname.startsWith("/live-board");
+
+    if (isTV) {
+        return (
+            <Routes>
+                <Route path="/tv" element={<TVDisplay />} />
+                <Route path="/live-board" element={<TVDisplay />} />
+            </Routes>
+        );
+    }
+
+    return (
+        <div className="relative z-10 flex flex-col min-h-screen">
+            <Navbar />
+
+            <main className="flex-grow">
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/history" element={<History />} />
+                    <Route path="/stats" element={<Stats />} />
+                    <Route path="/payment" element={<Payment />} />
+                    <Route path="/payment-status" element={<PaymentStatus />} />
+                    <Route path="/payment-success" element={<PaymentStatus />} />
+                    <Route path="/payment/success" element={<PaymentStatus />} />
+                    <Route path="/success" element={<PaymentStatus />} />
+                    <Route path="/information" element={<Information />} />
+                    <Route path="/notice" element={<Notice />} />
+                    <Route path="/refund-policy" element={<RefundPolicy />} />
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/terms-and-conditions" element={<TermsConditions />} />
+                    <Route path="/tv" element={<TVDisplay />} />
+                    <Route path="/live-board" element={<TVDisplay />} />
+                </Routes>
+            </main>
+
+            <Footer />
+        </div>
+    );
+}
 
 export default function App() {
     return (
@@ -42,27 +88,7 @@ export default function App() {
                 <NotificationPopup />
                 <ScrollToTop />
 
-                <div className="relative z-10 flex flex-col min-h-screen">
-                    <Navbar />
-
-                    <main className="flex-grow">
-                        <Routes>
-                            <Route path="/" element={<Home />} />
-                            <Route path="/about" element={<About />} />
-                            <Route path="/contact" element={<Contact />} />
-                            <Route path="/history" element={<History />} />
-                            <Route path="/stats" element={<Stats />} />
-                            <Route path="/payment" element={<Payment />} />
-                            <Route path="/information" element={<Information />} />
-                            <Route path="/notice" element={<Notice />} />
-                            <Route path="/refund-policy" element={<RefundPolicy />} />
-                            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                            <Route path="/terms-and-conditions" element={<TermsConditions />} />
-                        </Routes>
-                    </main>
-
-                    <Footer />
-                </div>
+                <MainContent />
 
                 <BackToTop />
             </BrowserRouter>

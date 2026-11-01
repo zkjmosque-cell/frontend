@@ -16,7 +16,8 @@ export default function Navbar() {
     const navItems = [
         { name: "Home", path: "/" },
         { name: "Statics", path: "/stats" },
-      //  { name: "Our History", path: "/history" },
+        // { name: "Live TV Board", path: "/tv" },
+       { name: "Our History", path: "/history" },
 
         { name: "Events", path: "/information" },
         { name: "Notice", path: "/notice" },

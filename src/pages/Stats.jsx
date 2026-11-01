@@ -179,6 +179,7 @@ export default function Stats() {
             {/* Charts */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
+                <DonutCard title="Age Categories (Demographics)" data={stats.ageCategories || []}/>
                 <DonutCard title="Gender" data={stats.gender}/>
                 <DonutCard title="Occupation" data={stats.occupation}/>
                 <DonutCard title="Education Level" data={stats.education}/>
