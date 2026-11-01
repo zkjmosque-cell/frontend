@@ -298,23 +298,23 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
                 </div>
 
                 {/* BUTTON */}
-                <button
-                    onClick={handlePayment}
-                    disabled={selectedMonths.length === 0 || paying}
-                    className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base md:text-lg disabled:bg-slate-700 disabled:text-slate-400 transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/30"
-                >
-                    {paying ? (
-                        <>
-                            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                            <span>Connecting to Dialog Genie...</span>
-                        </>
-                    ) : (
-                        <>
-                            <span>Proceed to Online Payment</span>
-                            <ArrowRight size={18} />
-                        </>
-                    )}
-                </button>
+                {/*<button*/}
+                {/*    onClick={handlePayment}*/}
+                {/*    disabled={selectedMonths.length === 0 || paying}*/}
+                {/*    className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base md:text-lg disabled:bg-slate-700 disabled:text-slate-400 transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/30"*/}
+                {/*>*/}
+                {/*    {paying ? (*/}
+                {/*        <>*/}
+                {/*            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>*/}
+                {/*            <span>Connecting to Dialog Genie...</span>*/}
+                {/*        </>*/}
+                {/*    ) : (*/}
+                {/*        <>*/}
+                {/*            <span>Proceed to Online Payment</span>*/}
+                {/*            <ArrowRight size={18} />*/}
+                {/*        </>*/}
+                {/*    )}*/}
+                {/*</button>*/}
 
             </div>
         </div>
