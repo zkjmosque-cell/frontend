@@ -55,11 +55,11 @@ export default function Navbar() {
                     <div className="flex flex-col border-l border-slate-100 pl-2.5">
                         <span
                             className="font-black text-slate-900 text-[11px] md:text-[13px] tracking-tighter leading-none uppercase italic">
-                            Muhiyaddeen <span className="text-emerald-600">Jummah Masjid</span>
+                            Zaviyathul Khairiya <span className="text-emerald-600">Jumua'h Masjid</span>
                         </span>
                         <span
                             className="text-[8px] md:text-[9px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-0.5">
-                            Koledanda, Weligama
+                            Mattakkuliya, Colombo 15
                         </span>
                     </div>
                 </Link>

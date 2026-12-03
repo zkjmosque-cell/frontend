@@ -7,7 +7,7 @@ export default function Footer() {
 
                 {/* Copyright Section */}
                 <div className="leading-snug">
-                    © {currentYear} Muhiyaddeen Jummah Masjid, Koledanda, Weligama.
+                    © {currentYear} Zaviyathul Khairiya Jumua'h Masjid, Colombo 15.
                     <br className="sm:hidden"/>
                     <span className="whitespace-nowrap"> All Rights Reserved.</span>
                 </div>

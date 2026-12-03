@@ -58,7 +58,7 @@ export default function TermsConditions() {
             <h2 className="text-xl font-semibold mt-6 mb-2">
                 Contact
             </h2>
-            <p>Email: <strong>info@mjmk.lk</strong></p>
+            <p>Email: <strong>info@zkjm.lk</strong></p>
         </div>
     );
 }

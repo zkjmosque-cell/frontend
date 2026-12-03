@@ -31,7 +31,7 @@ import {
 const API_BASE =
     import.meta.env.VITE_API_URL ||
     (import.meta.env.PROD
-        ? "https://mjm-backend-buvj.onrender.com/api"
+        ? "https://zkjm-backend.onrender.com/api"
         : "http://localhost:5000/api");
 
 const MONTHS = [
@@ -481,15 +481,15 @@ export default function TVDisplay() {
                 <div className="flex items-center gap-2 flex-shrink-0">
                     <img
                         src="/mosque-logo.png"
-                        alt="Muhiyaddeen Jumma Mosque Koledanda Logo"
+                        alt="Zaviyathul Khairiya Jumua'h Masjid Colombo 15 Logo"
                         className="w-7 h-7 md:w-8 md:h-8 rounded-full object-contain bg-white p-0.5 border border-emerald-400 shadow-md shadow-emerald-950/60 flex-shrink-0"
                     />
                     <div className="flex items-center gap-1.5 font-bold">
                         <span className="text-[12.5px] md:text-[13.5px] font-black tracking-wide text-white uppercase drop-shadow truncate">
-                            Muhiyaddeen Jummah Masjid
+                            Zaviyathul Khairiya Jumua'h Masjid
                         </span>
                         <span className="text-[9px] bg-emerald-500/20 text-emerald-300 font-black px-1.5 py-0.5 rounded border border-emerald-400/50 tracking-wider">
-                            KOLEDANDA
+                            COLOMBO 15
                         </span>
                         <span className="text-[9.5px] bg-emerald-500/30 text-emerald-200 font-mono font-black px-1.5 py-0.5 rounded border border-emerald-400/50">
                             {selectedYear}
@@ -1345,8 +1345,8 @@ export default function TVDisplay() {
                             slotNumber={1}
                             adData={ads[1]}
                             defaultTitle="Support Masjid Maintenance"
-                            defaultSponsor="Muhiyaddeen Jummah Masjid"
-                            defaultMessage="Pay your monthly family membership dues easily online with Card / Genie at mjmk.lk"
+                            defaultSponsor="Zaviyathul Khairiya Jumua'h Masjid"
+                            defaultMessage="Pay your monthly family membership dues easily online with Card / Genie at zkjm.lk"
                             accentColor="emerald"
                         />
 
@@ -1365,7 +1365,7 @@ export default function TVDisplay() {
                             slotNumber={3}
                             adData={ads[3]}
                             defaultTitle="Advertise Your Business Here"
-                            defaultSponsor="MJM TV Signage Network"
+                            defaultSponsor="ZKJM TV Signage Network"
                             defaultMessage="Reach 450+ families and daily congregation members on our 4K TV display. Contact mosque management."
                             accentColor="amber"
                         />
@@ -1428,7 +1428,7 @@ function AdSlotCard({ slotNumber, adData, defaultTitle, defaultSponsor, defaultM
                     </p>
 
                     <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[9px] text-slate-500 font-bold">
-                        <span>MJMK TV DISPLAY</span>
+                        <span>ZKJM TV DISPLAY</span>
                         <span className="text-emerald-400">SLOT {slotNumber} AVAILABLE</span>
                     </div>
                 </div>

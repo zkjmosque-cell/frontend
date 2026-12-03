@@ -23,10 +23,10 @@ export default function About() {
                 >
                     <span className="text-emerald-600 font-black uppercase tracking-[0.3em] text-[10px] mb-4 block">Our Heritage</span>
                     <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight mb-6 italic underline decoration-emerald-100 underline-offset-8">
-                        Muhiyaddeen Jummah Masjid
+                        Zaviyathul Khairiya Jumua'h Masjid
                     </h1>
                     <p className="max-w-2xl mx-auto text-slate-500 text-lg md:text-xl leading-relaxed">
-                        A sanctuary for spiritual growth, serving the Koledanda community
+                        A sanctuary for spiritual growth, serving the Mattakkuliya, Colombo 15 community
                         for generations with faith, education, and compassion.
                     </p>
                 </motion.div>
@@ -51,10 +51,10 @@ export default function About() {
                 <div className="space-y-8">
                     <h2 className="text-3xl font-black text-slate-900 leading-tight">
                         A Pillar of Faith in <br />
-                        <span className="text-emerald-600">Koledanda, Weligama</span>
+                        <span className="text-emerald-600">Mattakkuliya, Colombo 15</span>
                     </h2>
                     <p className="text-slate-600 leading-relaxed text-lg">
-                        The Muhiyaddeen Jummah Masjid has stood as a beacon of light for the Weligama community. Beyond being a place for the five daily prayers, our masjid serves as a central hub for Islamic identity and unity.
+                        Zaviyathul Khairiya Jumua'h Masjid (Reg. No: R/700/C.58), located at 22 Zaviya Lane, has long stood as a beacon of light for the Mattakkuliya and Colombo 15 community. Beyond being a place for the five daily prayers and weekly Jumu'ah, our masjid serves as a central hub for Islamic identity, Bayan lectures, and unity.
                     </p>
                     <p className="text-slate-600 leading-relaxed text-lg font-medium italic border-l-4 border-emerald-500 pl-6">
                         We believe in fostering an environment where every individual, from children to the elderly, can reconnect with their Creator and find a supportive community.

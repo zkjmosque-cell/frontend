@@ -59,7 +59,7 @@ export default function History() {
                 >
                     <img
                         src="/mosque-old.jpeg"
-                        alt="Palathadi Mosque"
+                        alt="Zaviyathul Khairiya Jumua'h Masjid Heritage"
                         className="w-full h-auto object-contain"
                     />
 
@@ -67,8 +67,8 @@ export default function History() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
                         {/*<p className="text-white text-sm md:text-base font-semibold p-5">*/}
                         {/*    {lang === "ta"*/}
-                        {/*        ? "பாலத்தடி பள்ளிவாசல் - 1956"*/}
-                        {/*        : "Palathadi Mosque - Established 1956"}*/}
+                        {/*        ? "ஸாவியத்துல் கைரியா ஜும்ஆ மஸ்ஜித் - கொழும்பு 15"*/}
+                        {/*        : "Zaviyathul Khairiya Jumua'h Masjid - Colombo 15"}*/}
                         {/*</p>*/}
                     </div>
                 </motion.div>
@@ -93,44 +93,42 @@ export default function History() {
                                         </p>
 
                                         <p>
-                                            வெலிகாமத்தில் அமைந்துள்ள பழமையான வரலாற்றுச் சிறப்புமிக்க கிராமமாக பாலத்தடி
-                                            விளங்குகிறது. இக்கிராமம் சமூக ஒற்றுமை, மதப்பண்பாடு மற்றும் பாரம்பரியத்தின்
-                                            அடையாளமாக
-                                            அறியப்படுகிறது.
+                                            கொழும்பு 15, மட்டக்குளி பிரதேசத்தில் உள்ள 22, ஸாவியா லேன் பகுதியில் அமைந்துள்ள
+                                            ஸாவியத்துல் கைரியா ஜும்ஆ மஸ்ஜித் வரலாற்றுச் சிறப்புமிக்கதும் சமூக
+                                            ஒற்றுமையின் அடையாளமுமான ஒரு பள்ளிவாசலாகத் திகழ்கிறது.
                                         </p>
 
                                         <p>
-                                            வெலிகாமப் பிரதேசத்தில் உள்ள பாலத்தடி கிராமத்தில் முதல் முதலில் முஸ்லிம்
-                                            மக்கள்
-                                            குடியேறி வாழ்ந்து வந்தனர். இக்கிராமத்தின் அருகில் அமைந்திருந்த பாலத்தின்
-                                            காரணமாக
-                                            இப்பகுதி “பாலத்தடி” என அழைக்கப்பட்டது. ஆரம்ப காலங்களில் இப்பகுதி சிங்கள
-                                            மக்களால்
-                                            “கேளே ஏதண்ட " என்ற பெயரால் அறியப்பட்டு அது மருவி கொலேடண்ட என்று
-                                            அழைக்கப்பட்டது.
+                                            கொழும்பின் வடக்குப் பகுதியான மட்டக்குளி மற்றும் முகத்துவாரம் (Modara)
+                                            பகுதிகளில் நீண்ட காலமாக முஸ்லிம் சமூகத்தின் ஆன்மீக மற்றும் சமூக
+                                            மையமாக இப்பள்ளிவாசல் விளங்கி வருகிறது. “ஸாவியா” என்ற பெயர் ஆன்மீக
+                                            நினைவூட்டல் (திக்ர்), இஸ்லாமிய கல்வி மற்றும் ஆன்மீகக் கூடுகைகளின்
+                                            பாரம்பரியத்திலிருந்து உருவானதாகும்; இப்பள்ளிவாசலின் பெயராலேயே
+                                            இவ்வீதி “ஸாவியா லேன்” என அழைக்கப்படுகிறது.
                                         </p>
 
                                         <p>
-                                            இந்த கிராமம் பழமையான குடியிருப்பாகவும், மக்கள் ஒன்றிணைந்து வாழ்ந்த
-                                            சமூகமாகவும்
-                                            விளங்கியது. இங்கு மக்கள் மத மற்றும் சமூக பண்பாட்டை தலைமுறையிலிருந்து
-                                            தலைமுறைக்கு
-                                            பரம்பரையாக பேணிக்காத்து வருகின்றனர்.
+                                            தலைமுறை தலைமுறையாக மட்டக்குளி மற்றும் கொழும்பு 15 சுற்றுவட்டார
+                                            மக்களின் மார்க்கத் தேவைகள், சமூக நலத் திட்டங்கள் மற்றும் இஸ்லாமியப்
+                                            பண்பாட்டைப் பேணும் முக்கிய மையமாக இப்பள்ளிவாசல் செயல்பட்டு வருகிறது.
                                         </p>
 
                                         {/* Highlight */}
                                         <div
                                             className="bg-emerald-50 p-6 rounded-2xl border-l-4 border-emerald-600 shadow-sm">
                                             <p className="italic text-emerald-900">
-                                                1912 ஆம் ஆண்டு இக்கிராமத்தில் பள்ளிவாசல் நிறுவப்பட்டது. அதன் மூலம்
-                                                இஸ்லாமிய கல்வி, மத நிகழ்வுகள் மற்றும் சமூக வளர்ச்சி பெரிதும் முன்னேற்றம்
-                                                அடைந்தது.
+                                                இலங்கை முஸ்லிம் சமய பண்பாட்டலுவல்கள் திணைக்களத்தில்
+                                                (பதிவு இலக்கம்: R/700/C.58) உத்தியோகபூர்வமாகப் பதிவு செய்யப்பட்டுள்ள
+                                                இப்பள்ளிவாசலில் ஐங்காலத் தொழுகைகள், ஜும்ஆப் பிரசங்கங்கள், பயான்
+                                                சொற்பொழிவுகள் மற்றும் மத்ரஸா கல்வித் திட்டங்கள் தொடர்ந்து
+                                                நடைபெற்று வருகின்றன.
                                             </p>
                                         </div>
 
                                         <p>
-                                            இவ்வாறு பாலத்தடி கிராமம் தனது வரலாற்று முக்கியத்துவத்தையும் பண்பாட்டு
-                                            பாரம்பரியத்தையும் தக்கவைத்துக் கொண்டு தொடர்ந்து வளர்ச்சி பெற்று வருகிறது.
+                                            இவ்வாறு ஸாவியத்துல் கைரியா ஜும்ஆ மஸ்ஜித் தனது பாரம்பரிய
+                                            முக்கியத்துவத்தையும் பண்பாட்டு அடையாளத்தையும் தக்கவைத்துக் கொண்டு,
+                                            இன்று நவீன டிஜிட்டல் சேவைகளுடன் தொடர்ந்து வளர்ச்சி பெற்று வருகிறது.
                                         </p>
                                     </>
                                 ) : (
@@ -140,36 +138,41 @@ export default function History() {
                                         </p>
 
                                         <p>
-                                            Palathadi is a historically significant village located in the ancient town
-                                            of Weligama. It is well known for its strong sense of community, religious
-                                            values, and cultural heritage.
+                                            Zaviyathul Khairiya Jumua'h Masjid—widely known locally as Zaviya
+                                            Jumua'h Masjid—is a cherished religious and community landmark located
+                                            at 22, Zaviya Lane in Mattakkuliya, Colombo 15, Sri Lanka.
                                         </p>
 
                                         <p>
-                                            The village of Palathadi was primarily settled by Muslim communities. The
-                                            name “Palathadi” is believed to have originated due to a bridge located near
-                                            the area. In earlier times, the area was also known as “Malai Enda,” which
-                                            later evolved into “Palathadi” over time.
+                                            Rooted in the rich Islamic heritage of northern Colombo's coastal and
+                                            Kelani River neighborhood across Mattakkuliya and Modara, the street
+                                            itself ("Zaviya Lane") derives its name from the historic masjid. In
+                                            Islamic tradition, a Zaviya refers to a dedicated center of spiritual
+                                            remembrance (Dhikr), religious scholarship, and community fellowship.
                                         </p>
 
                                         <p>
-                                            This village has long been recognized as a traditional settlement where
-                                            people lived in unity and harmony. The residents have preserved their
-                                            religious and cultural values, passing them down through generations.
+                                            For generations, the residents of Mattakkuliya and greater Colombo 15
+                                            have preserved their faith and cultural harmony around this masjid,
+                                            passing down devotion, education, and mutual care from one generation
+                                            to the next.
                                         </p>
 
                                         {/* Highlight */}
                                         <div
                                             className="bg-emerald-50 p-6 rounded-2xl border-l-4 border-emerald-600 shadow-sm">
                                             <p className="italic text-emerald-900 font-medium">
-                                                In 1912, a mosque was established in the village, which played a key
-                                                role in the development of Islamic education and community activities.
+                                                Officially registered under the Department of Muslim Religious and
+                                                Cultural Affairs of Sri Lanka (Reg. No: R/700/C.58), Zaviyathul
+                                                Khairiya Jumua'h Masjid serves the community through five daily
+                                                prayers, Friday Jumu'ah sermons, Bayan lectures, and Madrasah education.
                                             </p>
                                         </div>
 
                                         <p>
-                                            Today, Palathadi continues to grow while preserving its rich history and
-                                            cultural identity.
+                                            Today, Zaviyathul Khairiya Jumua'h Masjid continues to grow while
+                                            preserving its sacred heritage and serving every family in Colombo 15
+                                            with modern digital transparency.
                                         </p>
                                     </>
                                 )}

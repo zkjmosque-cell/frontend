@@ -6,7 +6,7 @@ export default function RefinedEliteBar() {
             shop: "Advertise Here",
             service: "Promote your business to the community",
             address: "Limited slots available",
-            phone: "077 588 6565",
+            phone: "011 252 0924",
             isPromo: true
         },
         { shop: "Elite Tech Repairs", service: "Apple Specialist", address: "Unit 4, Mall", phone: "078 999 8888" },
@@ -14,7 +14,7 @@ export default function RefinedEliteBar() {
             shop: "Advertise Here",
             service: "Promote your business to the community",
             address: "Limited slots available",
-            phone: "077 588 6565",
+            phone: "011 252 0924",
             isPromo: true
         },
         { shop: "Tayyib Catering", service: "Bespoke Event Dining", address: "City Delivery", phone: "077 000 1111" }

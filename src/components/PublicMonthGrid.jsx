@@ -142,8 +142,8 @@ export default function PublicMonthGrid({ familyId, onSummaryLoaded }) {
                 amount: total,
                 phone: phoneNumber.trim()
             });
-            localStorage.setItem("mjm_pending_order", orderPayload);
-            sessionStorage.setItem("mjm_pending_order", orderPayload);
+            localStorage.setItem("zkjm_pending_order", orderPayload);
+            sessionStorage.setItem("zkjm_pending_order", orderPayload);
 
             // Redirect user to the Dialog Genie hosted payment checkout page
             window.location.href = paymentUrl;

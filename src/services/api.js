@@ -3,7 +3,7 @@ import axios from "axios";
 const api = axios.create({
     baseURL:
         import.meta.env.VITE_API_URL ||
-        "https://mjm-backend-buvj.onrender.com/api", // ✅ hosted fallback
+        "https://zkjm-backend.onrender.com/api", // ✅ hosted fallback
     withCredentials: true
 });
 

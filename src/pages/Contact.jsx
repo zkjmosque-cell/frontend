@@ -27,77 +27,77 @@ export default function Contact() {
             name: "Ash Sheikh Mohamed (Fassy)",
             role: "Chief Imam",
             phone: "94769876543",
-            email: "Chiefimam@mjmk.lk",
+            email: "Chiefimam@zkjm.lk",
             image: "/avatars/rahman.jpg",
         },
         {
             name: "Mohamed Ameen",
             role: "President",
             phone: "94771234567",
-            email: "ameen@mjmk.lk",
+            email: "ameen@zkjm.lk",
             image: "/avatars/ameen.jpg",
         },
         {
             name: "Mohamed Ameen",
             role: "Vice President",
             phone: "94771234567",
-            email: "ameen@mjmk.lk",
+            email: "ameen@zkjm.lk",
             image: "/avatars/ameen.jpg",
         },
         {
             name: "Abdul Rahman",
             role: "Secretary",
             phone: "94769876543",
-            email: "rahman@mjmk.lk",
+            email: "rahman@zkjm.lk",
             image: "/avatars/rahman.jpg",
         },
         {
             name: "Abdul Rahman",
             role: "Assistant Secretary",
             phone: "94769876543",
-            email: "rahman@mjmk.lk",
+            email: "rahman@zkjm.lk",
             image: "/avatars/rahman.jpg",
         },
         {
             name: "Abdul Rahman",
             role: "Treasurer",
             phone: "94769876543",
-            email: "rahman@mjmk.lk",
+            email: "rahman@zkjm.lk",
             image: "/avatars/rahman.jpg",
         },
         {
             name: "Abdul Rahman",
             role: "Assistant Treasurer",
             phone: "94769876543",
-            email: "rahman@mjmk.lk",
+            email: "rahman@zkjm.lk",
             image: "/avatars/rahman.jpg",
         },
         {
             name: "Abdul Rahman",
             role: "Coordinator",
             phone: "94769876543",
-            email: "rahman@mjmk.lk",
+            email: "rahman@zkjm.lk",
             image: "/avatars/rahman.jpg",
         },
         {
             name: "Abdul Rahman",
             role: "Committee Member",
             phone: "94769876543",
-            email: "rahman@mjmk.lk",
+            email: "rahman@zkjm.lk",
             image: "/avatars/rahman.jpg",
         },
         {
             name: "Abdul Rahman",
             role: "Committee Member",
             phone: "94769876543",
-            email: "rahman@mjmk.lk",
+            email: "rahman@zkjm.lk",
             image: "/avatars/rahman.jpg",
         },
         {
             name: "Abdul Rahman",
             role: "Committee Member",
             phone: "94769876543",
-            email: "rahman@mjmk.lk",
+            email: "rahman@zkjm.lk",
             image: "/avatars/rahman.jpg",
         },
     ];
@@ -241,17 +241,17 @@ export default function Contact() {
                                 <InfoItem
                                     icon={<MapPin size={18}/>}
                                     label="Location"
-                                    value="Koledanda, Weligama, Sri Lanka"
+                                    value="22, Zaviya Lane, Mattakkuliya, Colombo 15, Sri Lanka"
                                 />
                                 <InfoItem
                                     icon={<Phone size={18}/>}
                                     label="Call Us"
-                                    value="+94 77 588 6565"
+                                    value="+94 11 252 0924"
                                 />
                                 <InfoItem
                                     icon={<Mail size={18}/>}
                                     label="Email"
-                                    value="info@mjmk.lk"
+                                    value="info@zkjm.lk"
                                 />
                                 <InfoItem
                                     icon={<Clock size={18}/>}
@@ -265,12 +265,12 @@ export default function Contact() {
                         <div
                             className="h-56 sm:h-64 md:h-72 lg:h-80 rounded-2xl sm:rounded-[2.5rem] overflow-hidden border border-slate-200 shadow-sm">
                             <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3968.017457873485!2d80.43568897427869!3d5.992331893992716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae16ab0d4e45b05%3A0x865c464d133684ae!2zS29sZWRhbmRhIE11aGl5YWRkZWVuIEp1bW1hIE1hc2ppZCDZhdiz2KzYrw!5e0!3m2!1sen!2slk!4v1773755277922!5m2!1sen!2slk"
+                                src="https://maps.google.com/maps?q=6.9732322,79.8760825%20(Zaviyathul%20Khairiya%20Jumma%20Masjid)&t=&z=17&ie=UTF8&iwloc=&output=embed"
                                 className="w-full h-full border-0"
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
                                 allowFullScreen
-                                title="Muhiyaddeen Jummah Masjid Location"
+                                title="Zaviyathul Khairiya Jumua'h Masjid Location"
                             />
                         </div>
                     </div>

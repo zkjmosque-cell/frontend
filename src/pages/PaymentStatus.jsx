@@ -47,9 +47,9 @@ export default function PaymentStatus() {
             // Determine identifier: query param or local / session storage
             let identifier = orderIdParam || txnIdParam;
             if (!identifier) {
-                const storedOrder = sessionStorage.getItem("mjm_pending_order") ||
-                                    localStorage.getItem("mjm_pending_order") ||
-                                    localStorage.getItem("mjm_latest_confirmed_order");
+                const storedOrder = sessionStorage.getItem("zkjm_pending_order") ||
+                                    localStorage.getItem("zkjm_pending_order") ||
+                                    localStorage.getItem("zkjm_latest_confirmed_order");
                 if (storedOrder) {
                     try {
                         const parsed = JSON.parse(storedOrder);
@@ -75,13 +75,13 @@ export default function PaymentStatus() {
                 setStatus("CONFIRMED");
                 setPayment(data.payment);
                 if (data.payment) {
-                    localStorage.setItem("mjm_latest_confirmed_order", JSON.stringify({
+                    localStorage.setItem("zkjm_latest_confirmed_order", JSON.stringify({
                         orderId: data.payment.orderId,
                         transactionId: data.payment.transactionId
                     }));
                 }
-                sessionStorage.removeItem("mjm_pending_order");
-                localStorage.removeItem("mjm_pending_order");
+                sessionStorage.removeItem("zkjm_pending_order");
+                localStorage.removeItem("zkjm_pending_order");
             } else if (data.status === "FAILED" || data.status === "CANCELLED") {
                 setStatus(data.status);
                 setPayment(data.payment);
@@ -128,7 +128,7 @@ export default function PaymentStatus() {
             const url = window.URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
-            link.setAttribute("download", `MJM_Receipt_${payment.receiptNo || payment.orderId}.pdf`);
+            link.setAttribute("download", `ZKJM_Receipt_${payment.receiptNo || payment.orderId}.pdf`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -237,7 +237,7 @@ export default function PaymentStatus() {
                             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                                 <div>
                                     <span className="text-[10px] font-black tracking-widest uppercase text-emerald-700 block">
-                                        Muhiyaddeen Jummah Masjid
+                                        Zaviyathul Khairiya Jumua'h Masjid
                                     </span>
                                     <h3 className="text-lg font-bold text-slate-800">
                                         Contribution Details
@@ -406,7 +406,7 @@ export default function PaymentStatus() {
                             <div className="flex gap-2">
                                 <input
                                     type="text"
-                                    placeholder="e.g. MJM-179321... or 6ae23..."
+                                    placeholder="e.g. ZKJM-179321... or 6ae23..."
                                     value={manualRef}
                                     onChange={(e) => setManualRef(e.target.value.trim())}
                                     className="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono focus:ring-2 focus:ring-emerald-500 outline-none"

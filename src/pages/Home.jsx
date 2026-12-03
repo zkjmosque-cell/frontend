@@ -21,7 +21,7 @@ export default function Home() {
                 <div className="absolute inset-0">
                     <img
                         src={mosqueImg}
-                        alt="Muhiyaddeen Jummah Masjid"
+                        alt="Zaviyathul Khairiya Jumua'h Masjid"
                         className="w-full h-full object-cover scale-105"
                     />
                     {/* Professional Overlay Gradients */}
@@ -40,13 +40,13 @@ export default function Home() {
                     </div>
 
                     <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-extrabold text-white leading-[1.1] tracking-tight mb-6">
-                        Muhiyaddeen <br/>
-                        <span className="text-emerald-400">Jummah Masjid</span>
+                        Zaviyathul Khairiya <br/>
+                        <span className="text-emerald-400">Jumua'h Masjid</span>
                     </h1>
 
                     <div className="flex items-center justify-center gap-2 text-emerald-50/80 mb-8 font-medium">
                         <MapPin size={18} className="text-emerald-400"/>
-                        <span className="tracking-wide">Koledanda, Weligama, Sri Lanka</span>
+                        <span className="tracking-wide">22, Zaviya Lane, Mattakkuliya, Colombo 15</span>
                     </div>
 
                     <p className="max-w-2xl mx-auto text-lg md:text-xl text-emerald-50/70 leading-relaxed mb-10">
@@ -82,7 +82,7 @@ export default function Home() {
                             Serving the Ummah <br />With Excellence
                         </h2>
                         <p className="text-slate-600 text-lg leading-relaxed mb-6">
-                            Muhiyaddeen Jummah Mosque stands as a pillar of spiritual guidance and community support in Koledanda. We are dedicated to providing a sanctuary for prayer, education for our children, and assistance to those in need.
+                            Zaviyathul Khairiya Jumua'h Masjid stands as a pillar of spiritual guidance and community support in Mattakkuliya, Colombo 15. We are dedicated to providing a sanctuary for prayer, Islamic education for our children, and assistance to those in need.
                         </p>
                         <p className="text-slate-600 text-lg leading-relaxed">
                             Through this digital platform, we aim to bring transparency and ease to our administrative processes, ensuring every family can fulfill their contributions effortlessly.
@@ -90,7 +90,7 @@ export default function Home() {
                     </div>
                     <div className="relative">
                         <div className="aspect-[4/5] sm:aspect-square rounded-[3rem] bg-emerald-100 overflow-hidden shadow-2xl">
-                            <img src={mosqueImg} className="w-full h-full object-cover" alt="Mosque Interior" />
+                            <img src={mosqueImg} className="w-full h-full object-cover" alt="Zaviyathul Khairiya Jumua'h Masjid" />
                         </div>
                         {/* Decorative Badge */}
                         <div className="absolute -bottom-6 -left-6 bg-emerald-900 text-white p-8 rounded-3xl shadow-xl">
@@ -142,7 +142,7 @@ export default function Home() {
                             Join Our Digital Community
                         </h2>
                         <p className="text-emerald-100/70 text-lg mb-12 max-w-2xl mx-auto">
-                            Ensure your family's records are up to date and continue supporting the noble work of Muhiyaddeen Jummah Masjid.
+                            Ensure your family's records are up to date and continue supporting the noble work of Zaviyathul Khairiya Jumua'h Masjid.
                         </p>
                         <Link
                             to="/payment"
