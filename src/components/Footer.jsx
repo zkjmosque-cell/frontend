@@ -21,18 +21,21 @@ export default function Footer() {
                 {/*    <a href="/refund-policy" className="hover:text-slate-800">Refund Policy</a>*/}
                 {/*</div>*/}
 
-                {/* Developer Section */}
-                <div className="flex items-center gap-1">
-                    <span>Designed & Developed by</span>
-                    <a
-                        href="https://www.linkedin.com/in/mohamed-shazeen-9806/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-emerald-700 font-medium hover:underline underline-offset-2"
-                    >
-                        Mohamed Shazeen
-                    </a>
-                </div>
+                {/* Seylora */}
+                <a
+                    href="https://www.facebook.com/seylorait"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-1.5"
+                >
+                    <span className="text-[11px] font-medium text-slate-400 sm:text-sm">
+                        Developed By
+                    </span>
+
+                    <span className="text-[11px] font-bold text-slate-700 transition-colors group-hover:text-orange-500 sm:text-sm">
+                        Seylora IT Solutions
+                    </span>
+                </a>
             </div>
         </footer>
     );
